@@ -290,7 +290,8 @@ aside.open{transform:none}
 /* Preencha com os dados do seu projeto Supabase (Project Settings → API). A chave pública (anon/publishable) pode ficar no código. */
 window.CALENDARIO_CONFIG = {
   supabaseUrl: 'https://qkoahysruqqysrvwggts.supabase.co',
-  supabaseKey: 'sb_publishable_J66u_0XHmFiHIv1G5iez2g_Ds8Iq3cy'
+  supabaseKey: 'sb_publishable_J66u_0XHmFiHIv1G5iez2g_Ds8Iq3cy',
+  dominio: 'tecnologiaunica.com.br' // só e-mails deste domínio entram
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -482,7 +483,7 @@ function askEu(then) {
     h('div', {style:'display:flex;align-items:center;gap:10px'}, h('h2', {}, 'Quem é você?'), h('button', {class:'ghost', type:'button', style:'margin-left:auto', 'aria-label':'Fechar', onclick: closeCfg}, '✕')),
     h('p', {class:'hint'}, 'Seu nome fica registrado em cada tarefa, comentário e extensão de prazo que você criar. A escolha fica salva neste navegador.'),
     h('div', {class:'eugrid'}, cfg.pessoas.map(p => h('button', {class:'eup' + (p.id === eu ? ' on' : ''), type:'button', onclick: () => pick(p.id)}, avatar(p.id), h('span', {}, p.name)))),
-    session ? h('p', {class:'hint'}, 'Conta Microsoft conectada: ' + me + ' · ', h('a', {href:'#', onclick: ev => { ev.preventDefault(); logout(); }}, 'Sair')) : null,
+    session ? h('p', {class:'hint'}, 'Conectado como ' + me + ' · ', h('a', {href:'#', onclick: ev => { ev.preventDefault(); logout(); }}, 'Sair')) : null,
     h('h3', {}, 'Não está na lista?'),
     h('div', {class:'cfgrow'}, nome, h('button', {class:'btn sm pri', type:'button', onclick: add}, 'Entrar com este nome')));
   const first = modal.querySelector('.eup.on') || modal.querySelector('.eup'); if (first) first.focus(); else nome.focus();
@@ -1117,9 +1118,10 @@ function onHash() {
 }
 window.addEventListener('hashchange', onHash);
 
-/* ---------- conexão com o time: Supabase + login Microsoft (Entra ID) ---------- */
+/* ---------- conexão com o time: Supabase + login por código no e-mail da empresa ---------- */
 const CONF = window.CALENDARIO_CONFIG || {};
-const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const DOMINIO = String(CONF.dominio || 'tecnologiaunica.com.br').toLowerCase();
+const otp = {email: '', sent: false, busy: false};
 let sb = null, session = null, meName = '';
 const locked = () => state.mode === 'auth' || state.mode === 'login' || state.mode === 'denied';
 function setSync(on, text) { const s = $('#sync'); s.classList.toggle('on', on); s.querySelector('span').textContent = text; }
@@ -1131,38 +1133,56 @@ function localMode(msg) {
 }
 function gateView() {
   if (state.mode === 'auth') return h('div', {class:'empty'}, h('p', {class:'hint'}, 'Verificando sua conta…'));
-  const denied = state.mode === 'denied';
+  if (state.mode === 'denied') return h('div', {class:'empty'},
+    h('h2', {}, 'Sua conta não tem acesso'),
+    h('p', {}, 'Você entrou como ' + (me || 'conta desconhecida') + '. Só e-mails @' + DOMINIO + ' podem usar o calendário.'),
+    h('div', {class:'row2'}, h('button', {class:'btn', type:'button', onclick: logout}, 'Sair e trocar de e-mail')));
+  const msg = h('p', {class:'hint', id:'gmsg', role:'status'}, '');
+  setTimeout(() => { const i = $('#gin'); if (i) i.focus(); }, 60);
+  if (!otp.sent) {
+    const inp = h('input', {class:'f', id:'gin', type:'email', autocomplete:'email', placeholder:'seu.nome@' + DOMINIO, value: otp.email, 'aria-label':'Seu e-mail da empresa', style:'width:min(340px,100%)', onkeydown: ev => { if (ev.key === 'Enter') sendCode(inp.value); }});
+    return h('div', {class:'empty'},
+      h('h2', {}, 'Entre para ver o calendário'),
+      h('p', {}, 'Digite o seu e-mail da empresa (@' + DOMINIO + '). Vamos mandar um código para ele.'),
+      h('div', {class:'row2'}, inp, h('button', {class:'btn pri', type:'button', onclick: () => sendCode(inp.value)}, 'Enviar código')),
+      msg);
+  }
+  const code = h('input', {class:'f', id:'gin', type:'text', inputmode:'numeric', autocomplete:'one-time-code', maxlength:'10', placeholder:'Código', 'aria-label':'Código que chegou no e-mail', style:'width:min(200px,100%);letter-spacing:.2em;font-weight:800', onkeydown: ev => { if (ev.key === 'Enter') checkCode(code.value); }});
+  const link = (t, fn) => h('a', {href:'#', onclick: ev => { ev.preventDefault(); fn(); }}, t);
   return h('div', {class:'empty'},
-    h('h2', {}, denied ? 'Sua conta ainda não tem acesso' : 'Entre para ver o calendário'),
-    h('p', {}, denied ? 'Você entrou como ' + (me || 'conta desconhecida') + '. Peça para quem administra o calendário liberar o seu acesso.' : 'Use a sua conta Microsoft da empresa, a mesma do Teams e do Outlook.'),
-    h('div', {class:'row2'},
-      denied ? h('button', {class:'btn', type:'button', onclick: logout}, 'Sair e trocar de conta') : h('button', {class:'btn pri', type:'button', onclick: login}, 'Entrar com a conta Microsoft'),
-      inIframe ? h('a', {class:'btn', href: location.origin + location.pathname, target:'_blank', rel:'noopener', style:'text-decoration:none'}, 'Abrir no navegador') : null),
-    h('p', {class:'hint', id:'gmsg'}, inIframe && !denied ? 'Dentro do Teams, o login abre numa janela separada. Se ela não abrir, use “Abrir no navegador”.' : ''));
+    h('h2', {}, 'Confira o seu e-mail'),
+    h('p', {}, 'Mandamos um código para ' + otp.email + '. Ele pode levar um minuto para chegar. Se não aparecer, olhe também o lixo eletrônico.'),
+    h('div', {class:'row2'}, code, h('button', {class:'btn pri', type:'button', onclick: () => checkCode(code.value)}, 'Entrar')),
+    h('p', {class:'hint'}, link('Mandar outro código', () => sendCode(otp.email)), ' · ', link('Usar outro e-mail', () => { otp.sent = false; render(); })),
+    msg);
 }
 function gateMsg(t) { const m = $('#gmsg'); if (m) m.textContent = t; }
-async function login() {
-  if (!sb) return;
-  const base = location.origin + location.pathname;
-  const opts = {scopes: 'openid profile email', redirectTo: inIframe ? base + '?popup=1' : base};
-  if (!inIframe) { const {error} = await sb.auth.signInWithOAuth({provider: 'azure', options: opts}); if (error) gateMsg('Não deu para abrir o login: ' + error.message); return; }
-  /* dentro do Teams (iframe) a Microsoft não abre o login no quadro: usa uma janela à parte */
-  const {data, error} = await sb.auth.signInWithOAuth({provider: 'azure', options: Object.assign({skipBrowserRedirect: true}, opts)});
-  if (error || !data || !data.url) { gateMsg('Não deu para abrir o login. Use “Abrir no navegador”.'); return; }
-  const w = window.open(data.url, 'hdl-login', 'width=520,height=700');
-  if (!w) { gateMsg('O Teams bloqueou a janela de login. Use “Abrir no navegador”.'); return; }
-  gateMsg('Conclua o login na janela que abriu…');
-  let n = 0; const poll = setInterval(async () => { n++; const {data: d} = await sb.auth.getSession(); if (d && d.session) { clearInterval(poll); startSession(d.session); } else if (n > 90) clearInterval(poll); }, 2000);
+async function sendCode(v) {
+  const email = String(v || '').trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+$/.test(email) || !email.endsWith('@' + DOMINIO)) { gateMsg('Use o seu e-mail @' + DOMINIO + '.'); return; }
+  if (!sb || otp.busy) return;
+  otp.busy = true; gateMsg('Enviando o código…');
+  const {error} = await sb.auth.signInWithOtp({email, options: {shouldCreateUser: true}});
+  otp.busy = false;
+  if (error) { gateMsg(/rate|second|limit|segundo/i.test(error.message) ? 'Espere um minuto antes de pedir outro código.' : 'Não deu para enviar o código: ' + error.message); return; }
+  const again = otp.sent; otp.email = email; otp.sent = true;
+  if (again) gateMsg('Mandamos outro código.'); else render();
+}
+async function checkCode(v) {
+  const token = String(v || '').replace(/\D/g, '');
+  if (token.length < 6) { gateMsg('Digite o código que chegou no e-mail.'); return; }
+  if (!sb || otp.busy) return;
+  otp.busy = true; gateMsg('Conferindo…');
+  const {data, error} = await sb.auth.verifyOtp({email: otp.email, token, type: 'email'});
+  otp.busy = false;
+  if (error || !data || !data.session) { gateMsg('Código errado ou vencido. Confira ou peça outro.'); return; }
+  otp.sent = false; startSession(data.session);
 }
 async function logout() {
   try { if (sb) await sb.auth.signOut(); } catch (e) {}
   try { store.set(LS, ''); store.set(LS + '-eu', ''); store.set(LS + '-av', ''); } catch (e) {}
   location.replace(location.origin + location.pathname);
 }
-window.addEventListener('message', ev => {
-  if (ev.origin !== location.origin || !ev.data || ev.data.type !== 'hdl-session' || !sb || session) return;
-  sb.auth.setSession({access_token: ev.data.access_token, refresh_token: ev.data.refresh_token}).then(r => { if (r && r.data && r.data.session) startSession(r.data.session); }).catch(() => {});
-});
 /* camada que imita a interface de dados usada pelo resto do código (doc().set/delete e collection().onSnapshot) */
 function makeDb() {
   const subs = {}, cache = {}; let loaded = false;
@@ -1204,7 +1224,7 @@ function autoEu() {
 async function startSession(s) {
   if (session || !s) return; session = s;
   const u = s.user || {}, md = u.user_metadata || {};
-  me = u.email || md.email || md.preferred_username || u.id; meName = md.full_name || md.name || '';
+  me = u.email || md.email || md.preferred_username || u.id; meName = md.full_name || md.name || String(me).split('@')[0].replace(/[._-]+/g, ' '); // e-mail nome.sobrenome vira "nome sobrenome"
   state.mode = cfg ? 'cached' : 'loading'; if (cfg) syncFilters(); render(); setSync(false, 'Conectando…');
   const d = makeDb();
   let ok = false; try { const r = await sb.rpc('tem_acesso'); ok = !r.error && r.data === true; } catch (e) {}
@@ -1234,16 +1254,8 @@ async function connect() {
   if (!CONF.supabaseUrl || !CONF.supabaseKey) { localMode('Supabase não configurado: salvo só neste navegador'); return; }
   if (!window.supabase || !window.supabase.createClient) { localMode('Sem conexão com o servidor. Salvo só neste navegador.'); return; }
   sb = window.supabase.createClient(CONF.supabaseUrl, CONF.supabaseKey, {auth: {flowType: 'implicit', persistSession: true, autoRefreshToken: true, detectSessionInUrl: true}});
-  const popup = new URLSearchParams(location.search).has('popup');
   const {data} = await sb.auth.getSession();
   const s = data && data.session;
-  if (popup) {
-    /* janela de login aberta pelo Teams: entrega a sessão para a aba e fecha */
-    document.body.textContent = '';
-    document.body.append(h('div', {class:'empty', style:'padding:40px'}, h('h2', {}, s ? 'Login concluído' : 'Não deu para concluir o login'), h('p', {}, s ? 'Pode fechar esta janela e voltar ao Teams.' : 'Feche esta janela e tente de novo.')));
-    if (s && window.opener) { try { window.opener.postMessage({type: 'hdl-session', access_token: s.access_token, refresh_token: s.refresh_token}, location.origin); } catch (e) {} setTimeout(() => window.close(), 800); }
-    return;
-  }
   sb.auth.onAuthStateChange((ev, s2) => {
     if (ev === 'SIGNED_OUT') { session = null; db = null; state.mode = 'login'; setSync(false, 'Desconectado'); render(); }
     else if (s2 && !session) startSession(s2);
