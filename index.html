@@ -1428,10 +1428,11 @@ function avisos() {
       if (it.status === 'blocked') out.push({k:'blk:' + it.id, id: it.id, ic:'alerta', crit: true, titulo: t, txt: 'Bloqueada', ord: 0});
     }
     if (mine && it.createdBy && it.createdBy !== eu && (it.createdAt || 0) > Math.max(seen, lim)) out.push({k:'nova:' + it.id, id: it.id, ic:'mais', titulo: t, txt: (nomeDe(it.createdBy) || 'Alguém') + ' criou com você como responsável', ord: 2, at: it.createdAt, novo: true});
-    (it.comments || []).forEach(c => {
+    /* só quem está na tarefa recebe aviso: menção a alguém de fora não avisa ninguém */
+    if (mine) (it.comments || []).forEach(c => {
       if (c.pid === eu || (c.at || 0) <= Math.max(seen, lim)) return;
       const men = nome.length > 1 && (c.text || '').toLowerCase().includes('@' + nome);
-      if (mine || men) out.push({k:'cm:' + c.id, id: it.id, ic:'comenta', titulo: t, txt: (nomeDe(c.pid) || 'Alguém') + (men ? ' mencionou você: “' : ' comentou: “') + (c.text || '').slice(0, 90) + ((c.text || '').length > 90 ? '…”' : '”'), ord: 2, at: c.at, novo: true});
+      out.push({k:'cm:' + c.id, id: it.id, ic:'comenta', titulo: t, txt: (nomeDe(c.pid) || 'Alguém') + (men ? ' mencionou você: “' : ' comentou: “') + (c.text || '').slice(0, 90) + ((c.text || '').length > 90 ? '…”' : '”'), ord: 2, at: c.at, novo: true});
     });
     if (mine) (it.extensions || []).forEach(e => { if (e.pid && e.pid !== eu && (e.at || 0) > Math.max(seen, lim)) out.push({k:'ext:' + it.id + ':' + e.at, id: it.id, ic:'estende', titulo: t, txt: (nomeDe(e.pid) || 'Alguém') + ' estendeu o prazo até ' + fmt(dn(e.to)), ord: 2, at: e.at, novo: true}); });
   });
@@ -1460,7 +1461,7 @@ function drawAvisos() {
     list.some(a => a.novo) ? h('button', {class:'btn sm', type:'button', onclick: () => { const st = avState(); st.seen = Date.now(); avSave(st); renderAvisos(); drawAvisos(); }}, 'Marcar novidades como vistas') : null,
     h('button', {class:'btn sm ib', type:'button', 'aria-label':'Fechar avisos', onclick: fechaAvisos}, ic('x', 16))));
   if (!p) { popAv.append(h('p', {class:'hint'}, 'Escolha quem você é para ver os seus avisos.'), h('button', {class:'btn sm pri', type:'button', onclick: () => { fechaAvisos(); askEu(); }}, 'Escolher meu nome')); return; }
-  if (!list.length) popAv.append(h('p', {class:'hint', style:'margin:4px 0 0'}, 'Nada pedindo atenção agora. Prazos chegando, atrasos, comentários e menções (@' + (p.name || '').split(/\s+/)[0] + ') em tarefas suas aparecem aqui.'));
+  if (!list.length) popAv.append(h('p', {class:'hint', style:'margin:4px 0 0'}, 'Nada pedindo atenção agora. Aqui só aparecem as tarefas em que você é responsável: prazos chegando, atrasos, bloqueios, comentários e prazos estendidos.'));
   else popAv.append(h('div', {class:'avl'}, list.map(a => h('button', {class:'avi' + (a.novo ? ' novo' : ''), type:'button', onclick: () => { fechaAvisos(); openItem(a.id); }},
     h('span', {class:'avic' + (a.crit ? ' crit' : '')}, ic(a.ic, 16)), h('span', {}, h('b', {}, a.titulo), h('span', {class:'hint'}, a.txt))))));
   /* aviso do sistema */
