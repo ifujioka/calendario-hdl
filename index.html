@@ -13,7 +13,7 @@
    PICTURE: a linha do tempo aberta em hoje; cada barra forte até hoje e clara no que falta; prazo estendido em listras de Laranja Queimado.
    COLOUR and TYPE: guia Hora do Lar: Dourado Brilhante protagonista, Laranja Queimado, Lilás, Roxo Intenso e Pêssego de apoio, Chumbo e Cinza neutros; Nunito nos títulos, Roboto nos textos.
    LAYOUT: cabeçalho compacto com azulejos, abas de visão, quadro rolável em tela cheia, gaveta de detalhe à direita. */
-:root{color-scheme:light;--gold:#FFB300;--orange:#FF6D00;--lilas:#B247E6;--roxo:#7B00B2;--pessego:#FFD1AD;--bg:#FAF8F5;--sf:#FFFFFF;--soft:#FFF7EF;--ink:#3B3B3B;--mu:#6B6B6B;--ln:#E3E3E3;--ln2:#F0EEEC;--ac:#FFB300;--focus:#7B00B2;--hov:#FFF4E2;--wk:rgba(59,59,59,.045);--band:rgba(255,179,0,.07);--red:#D64545;--sh:0 10px 30px rgba(40,20,0,.2);--LC:300px;--fh:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;--acink:#1F1A16;--now:#FF6D00;--xt:#FF6D00;--xtink:#B34A00;--hd:#FFF0D1}
+:root{color-scheme:light;--gold:#FFB300;--orange:#FF6D00;--lilas:#B247E6;--roxo:#7B00B2;--pessego:#FFD1AD;--bg:#FAF8F5;--sf:#FFFFFF;--soft:#FFF7EF;--ink:#3B3B3B;--mu:#6B6B6B;--ln:#E3E3E3;--ln2:#F0EEEC;--ac:#FFB300;--focus:#7B00B2;--hov:#FFF4E2;--wk:rgba(59,59,59,.045);--band:rgba(255,179,0,.07);--red:#D64545;--ok:#2F9E6B;--sh:0 10px 30px rgba(40,20,0,.2);--LC:300px;--fh:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"Roboto",system-ui,-apple-system,"Segoe UI",sans-serif;--acink:#1F1A16;--now:#FF6D00;--xt:#FF6D00;--xtink:#B34A00;--hd:#FFF0D1}
 /* guia TIO: azuis no lugar do dourado, Outfit nos textos e Fraunces itálico nos títulos.
    Vale para a página inteira quando a marca escolhida é TIO, e para a gaveta de qualquer tarefa TIO. */
 [data-tema=tio]{--gold:#1F4999;--orange:#4D83F7;--lilas:#4D83F7;--roxo:#1D25AD;--pessego:#E8EFFF;--ac:#1F4999;--acink:#FFFFFF;--focus:#1D25AD;--hov:#EDF2FF;--bg:#F5F8FF;--sf:#FFFFFF;--soft:#F1F5FE;--ink:#0E022F;--mu:#555470;--ln:#DCE3F2;--ln2:#EDF1F9;--now:#1D25AD;--xt:#4D83F7;--xtink:#1D25AD;--hd:#E8EFFF;--band:rgba(31,73,153,.06);--sh:0 10px 30px rgba(14,2,47,.18);--fh:"Outfit",system-ui,sans-serif;--fb:"Outfit",system-ui,sans-serif;font-family:var(--fb)}
@@ -36,7 +36,7 @@ html{scrollbar-color:#D9D2CC transparent;caret-color:#FF6D00;accent-color:#FF6D0
 .ib{display:inline-grid;place-items:center;padding:0;width:36px}
 .btn.sm.ib{width:30px}
 /* marcas: só o nome e a cor da marca; a interface continua HDL */
-.mk{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:0 7px 0 6px;font:800 11px/18px var(--fh);letter-spacing:.02em;color:#3B3B3B;background:color-mix(in srgb,var(--m) 13%,#fff);border:1px solid color-mix(in srgb,var(--m) 45%,transparent);white-space:nowrap;flex:none}
+.mk{display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:0 7px 0 6px;font:800 12px/18px var(--fh);letter-spacing:.02em;color:#3B3B3B;background:color-mix(in srgb,var(--m) 13%,#fff);border:1px solid color-mix(in srgb,var(--m) 45%,transparent);white-space:nowrap;flex:none}
 .mk::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--m);flex:none}
 .mk b{font-weight:700;color:#5A5A5A;font-variant-numeric:tabular-nums}
 .ct{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}
@@ -46,7 +46,7 @@ html{scrollbar-color:#D9D2CC transparent;caret-color:#FF6D00;accent-color:#FF6D0
 .mixbar{display:flex;gap:2px;height:10px;border-radius:6px;overflow:hidden;background:var(--ln2);margin:14px 0 8px}
 .mixbar i{display:block;height:100%}
 .mixleg{display:flex;gap:8px;flex-wrap:wrap}
-.spt{margin-left:auto;border:0;border-radius:6px;background:var(--hov);color:var(--roxo);font:800 11px/18px var(--fh);padding:0 7px;cursor:pointer;white-space:nowrap}
+.spt{margin-left:auto;border:0;border-radius:6px;background:var(--hov);color:var(--roxo);font:800 12px/18px var(--fh);padding:0 7px;cursor:pointer;white-space:nowrap}
 .spt:hover{background:#FFD1AD}
 .mbar{display:inline-flex;gap:2px;border:1px solid var(--ln);border-radius:8px;padding:2px;background:var(--sf)}
 .mbar button{border:0;background:none;border-radius:6px;padding:4px 10px;font:700 13px/1 var(--fh);min-height:28px;display:inline-flex;align-items:center;gap:6px;color:var(--mu)}.mbar button:hover{color:var(--ink)}.mbar .mbadd{padding:0;width:28px;justify-content:center;border-left:1px solid var(--ln);border-radius:0 6px 6px 0}
@@ -59,8 +59,9 @@ html{scrollbar-color:#D9D2CC transparent;caret-color:#FF6D00;accent-color:#FF6D0
 .mh{display:flex;align-items:center;gap:10px}
 /* avisos: sino no cabeçalho e painel que abre embaixo dele */
 .bell{position:relative}
-.bell .bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 11px/14px var(--fh);padding:0 4px;text-align:center;border:2px solid var(--sf);font-variant-numeric:tabular-nums}
+.bell .bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 12px/14px var(--fh);padding:0 4px;text-align:center;border:2px solid var(--sf);font-variant-numeric:tabular-nums}
 .bell .bdg.calm{background:var(--mu)}
+@media (prefers-reduced-motion:no-preference){.bell.ping .ic{animation:ping .5s ease-in-out 2;transform-origin:50% 10%}@keyframes ping{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}}
 .pop{position:fixed;top:62px;right:20px;width:min(410px,calc(100vw - 24px));max-height:calc(100vh - 84px);overflow:auto;background:var(--sf);border:1px solid var(--ln);border-radius:12px;box-shadow:0 18px 44px rgba(20,12,4,.2),0 2px 6px rgba(20,12,4,.08);z-index:30;display:none;padding:14px 14px 16px}
 .pop.open{display:block}
 .poph{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -138,16 +139,16 @@ button.st:hover{border-color:var(--ac)}
 .sg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding-left:10px;font-family:var(--fh);font-size:12px;font-weight:700;color:var(--mu);white-space:nowrap}
 .sg .stk{position:sticky;left:14px}
 .sg.m{font-weight:800;font-size:13px;color:var(--ink);border-left:1px solid var(--ln)}
-.sg.sp{font-size:11.5px;border-left:1px solid var(--ln2)}
+.sg.sp{font-size:12px;border-left:1px solid var(--ln2)}
 .sg.sp.cur{color:var(--focus);font-weight:800}
 .sg.d{justify-content:center;padding:0;font-size:13.5px;color:var(--ink)}
 .sg.d.w{justify-content:flex-start;padding-left:6px;font-size:12px;color:var(--mu)}
-.sg.d small{color:var(--mu);font-weight:600;font-size:11px;margin-right:3px}
+.sg.d small{color:var(--mu);font-weight:600;font-size:12px;margin-right:3px}
 .sg.d.we{color:var(--mu)}
 .sg.d .dp{border-radius:6px;padding:3px 7px;font-variant-numeric:tabular-nums}
 .sg.d.td .dp{background:var(--now);color:#fff}
 .sg.d.td small{color:#fff}
-.nowpill{position:absolute;top:8px;transform:translateX(-50%);background:var(--now);color:#fff;border-radius:5px;padding:1px 9px;font-family:var(--fh);font-size:11px;font-weight:800;z-index:2}
+.nowpill{position:absolute;top:8px;transform:translateX(-50%);background:var(--now);color:#fff;border-radius:5px;padding:1px 9px;font-family:var(--fh);font-size:12px;font-weight:800;z-index:2}
 .tlb{position:relative;padding-bottom:40px;min-height:calc(100vh - 260px)}
 .lay{position:absolute;top:0;bottom:0;left:0;pointer-events:none;z-index:0}
 .lay i{position:absolute;top:0;bottom:0}
@@ -163,7 +164,7 @@ button.st:hover{border-color:var(--ac)}
 .gt{border:1px solid var(--ln);background:var(--sf);border-radius:8px;padding:4px 10px 4px 9px;font-family:var(--fh);font-weight:800;font-size:14px;display:inline-flex;gap:8px;align-items:center}
 .gt i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .gt .n{color:var(--mu);font-weight:700;font-size:12px}
-.gt .chev{color:var(--mu);font-size:11px}
+.gt .chev{color:var(--mu);font-size:12px}
 .gadd{border:1px solid var(--ln);width:28px;height:28px;border-radius:8px;background:var(--sf);font-weight:800;font-size:17px;line-height:1;color:var(--mu)}
 .gadd:hover,.gt:hover{color:var(--ink);background:var(--hov)}
 /* barra de progresso no tempo: forte até hoje, clara no que falta */
@@ -182,7 +183,12 @@ button.st:hover{border-color:var(--ac)}
 .bar:hover,.bar:focus-visible{background:color-mix(in srgb,var(--c) 14%,var(--sf));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 55%,transparent)}
 .bar:hover .lf,.bar:focus-visible .lf{opacity:1}
 .bar.dragging{cursor:grabbing;opacity:.85;z-index:5}
-.bar.done{opacity:.5}
+/* concluída: sem preenchimento, contorno verde, check e texto riscado (não pode parecer tarefa futura de nenhuma marca) */
+.bar.done{background:var(--sf);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ok) 60%,var(--sf));color:var(--mu)}
+.bar.done .fl{display:none}
+.bar.done .tx{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--mu) 70%,transparent)}
+.bar.done .stx>.ic{color:var(--ok)}
+.bar.done .av,.bar.done .mk{opacity:.6}
 .bar.blocked{box-shadow:inset 0 0 0 2.5px var(--red)}
 .bar.aus{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,var(--sf)) 0 6px,color-mix(in srgb,var(--c) 12%,var(--sf)) 6px 12px);color:var(--ink);border:1px dashed var(--c)}
 .bar.aus .fl{display:none}
@@ -195,6 +201,7 @@ button.st:hover{border-color:var(--ac)}
 .xtag{display:inline-flex;align-items:center;gap:4px;border:1.5px dashed var(--xt);color:var(--xtink);background:color-mix(in srgb,var(--xt) 8%,transparent);border-radius:6px;padding:0 7px;font-size:12px;font-weight:800;white-space:nowrap}
 .out{position:absolute;top:16px;border:0;background:none;padding:0;font-family:var(--fh);font-size:13.5px;font-weight:700;white-space:nowrap;color:var(--ink);z-index:2;cursor:pointer}
 .out.mu{color:var(--mu);font-weight:600}
+.out.done{color:var(--mu);display:inline-flex;align-items:center;gap:6px}.out.done .ic{color:var(--ok)}.out.done span{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mu) 70%,transparent)}
 .out:hover{text-decoration:underline}
 .ms{position:absolute;top:16px;width:22px;height:22px;transform:rotate(45deg);background:var(--c);border-radius:5px;z-index:2;border:2px solid var(--sf);box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer;padding:0}
 .av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:hsl(var(--h) 45% 40%);color:#fff;font-size:10.5px;font-weight:800;box-shadow:0 0 0 2px var(--sf);flex:none}
@@ -237,10 +244,10 @@ button.st:hover{border-color:var(--ac)}
 .cc .tx{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .cc.ms i{border-radius:2px;transform:rotate(45deg)}
 .cc.ev{background:var(--c);color:var(--on)}.cc.ev i{background:var(--on)}
-.cc.done{opacity:.5}.cc.done .tx{text-decoration:line-through}
+.cc.done{background:var(--sf);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 55%,var(--sf));color:var(--mu)}.cc.done i{background:var(--ok)}.cc.done .tx{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mu) 70%,transparent)}
 .cc.late .tx{color:var(--red)}
 .cc.xt{box-shadow:inset 0 0 0 1.5px var(--xt)}
-.cc b{font-size:11px;color:var(--xtink)}
+.cc b{font-size:12px;color:var(--xtink)}
 .more{border:0;background:none;text-align:left;font-family:var(--fh);font-size:12.5px;font-weight:800;color:var(--focus);padding:2px 8px}
 .more:hover{text-decoration:underline}
 .daylist{display:flex;flex-direction:column;gap:6px;margin-top:14px}
@@ -275,7 +282,7 @@ tr.gr td{background:color-mix(in srgb,var(--c) 12%,var(--sf));font-weight:800}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ld td.c{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;min-width:58px}
 .ld td.c:hover{outline:2px solid var(--ac);outline-offset:-2px}
-.ld td.ab{background:repeating-linear-gradient(135deg,var(--ln2) 0 5px,transparent 5px 10px);color:var(--mu);font-size:11px}
+.ld td.ab{background:repeating-linear-gradient(135deg,var(--ln2) 0 5px,transparent 5px 10px);color:var(--mu);font-size:12px}
 
 /* gaveta e modal */
 .back{position:fixed;inset:0;background:rgba(20,14,8,.42);z-index:20;display:none}
@@ -304,7 +311,7 @@ aside.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transitio
 .bh{display:flex;gap:4px;align-items:center}
 .bh input{flex:1;border:0;background:none;font-weight:800;font-size:15px;padding:2px 0}
 .bh input:focus{outline:0;border-bottom:2px solid var(--ac)}
-.bh .ty{font-size:11px;font-weight:800;color:var(--mu);background:var(--ln2);border-radius:6px;padding:1px 6px}
+.bh .ty{font-size:12px;font-weight:800;color:var(--mu);background:var(--ln2);border-radius:6px;padding:1px 6px}
 .ci{display:grid;grid-template-columns:22px minmax(0,1fr) auto auto auto;gap:6px;align-items:center}
 .ci input[type=checkbox]{width:18px;height:18px;accent-color:#2F9E6B}
 .ci.done .tx{text-decoration:line-through;color:var(--mu)}
@@ -345,7 +352,11 @@ aside.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transitio
 @media (max-width:760px){
   header{padding:12px 14px 8px}
   h1{font-size:19px}
-  .board{margin:8px 10px 10px;border-radius:10px}
+  /* no celular o topo rola junto e o calendário ganha a tela inteira */
+  html,body{height:auto}
+  body{overflow:auto}
+  .spr{white-space:nowrap}
+  .board{flex:none;height:calc(100dvh - 20px);min-height:420px;margin:8px 10px 10px;border-radius:10px}
   aside{left:0;top:0;width:100%;max-height:none;height:100%;border-radius:0;transform:translateY(16px)}
   aside.open{transform:none}
   :root{--LC:170px}
@@ -648,9 +659,26 @@ function writeDoc(path, data, delay) {
     });
   }, delay == null ? 600 : delay);
 }
+/* responsável fixo: a frente (ex.: Blog) ou o grupo de conteúdo (ex.: Blog e SEO) pode ter um dono que entra sozinho na tarefa */
+function donoAuto(it) {
+  const out = [], f = cfg && frente(it.frente), ct = conteudoOf(it), g = ct && (cfg.grupoDono || {})[ct.grupo];
+  if (f && f.dono && pessoa(f.dono)) out.push(f.dono);
+  if (g && pessoa(g) && !out.includes(g)) out.push(g);
+  return out;
+}
 function change(id, patch, quiet) {
   if (!items[id]) return;
-  items[id] = Object.assign({}, items[id], patch, {updatedAt: Date.now()}, eu ? {updatedBy: eu} : {});
+  const old = items[id]; patch = Object.assign({}, patch);
+  if ('frente' in patch || 'conteudo' in patch) {
+    const nx = Object.assign({}, old, patch), falta = donoAuto(nx).filter(x => !(nx.owners || []).includes(x));
+    if (falta.length) patch.owners = (nx.owners || []).concat(falta);
+  }
+  /* quem entra como responsável por ação de outra pessoa recebe aviso no sino */
+  if (patch.owners) {
+    const novos = patch.owners.filter(x => !(old.owners || []).includes(x) && x !== eu);
+    if (novos.length) { const ad = Object.assign({}, old.added); novos.forEach(x => { ad[x] = {by: eu || '', at: Date.now()}; }); patch.added = ad; }
+  }
+  items[id] = Object.assign({}, old, patch, {updatedAt: Date.now()}, eu ? {updatedBy: eu} : {});
   persistLocal(); writeDoc('items/' + id, items[id]);
   if (!quiet) render();
 }
@@ -790,6 +818,7 @@ function newItem(def, open) {
   const it = Object.assign({id: uid(), title:'', frente: f, projeto:'', marca: state.marca !== 'all' && marca(state.marca) ? state.marca : marcas()[0].id, conteudo:'', cf:{}, tipo: cfg.tipos[0] || '', status:'todo', prioridade:'normal',
     owners: state.pessoa !== 'all' && state.pessoa !== 'none' ? [state.pessoa] : [], start: ds(s), end: ds(s + len - 1), deps:[], tags:[], fields:{}, blocks:[], comments:[], createdAt: Date.now(), updatedAt: Date.now(), by: me, createdBy: eu, updatedBy: eu}, def.patch || {});
   ['frente','projeto','tipo','status','owners'].forEach(k => { if (def[k] !== undefined) it[k] = clone(def[k]); });
+  donoAuto(it).forEach(x => { if (!it.owners.includes(x)) it.owners = it.owners.concat(x); });
   delete it.len; addItem(it); if (open !== false) openItem(it.id, true);
 }
 
@@ -948,7 +977,7 @@ function tlItem(trkHost, it, from, to, px) {
   const r = range(it), c = colorOf(it), X = n => (n - from) * px;
   const trk = h('div', {style:'display:contents;--c:' + c + ';--on:' + onColor(c)}); trkHost.append(trk);
   const row = null;
-  const tag = (style, text, cls) => h('button', {class:'out ' + (cls || ''), type:'button', style, onclick: () => openItem(it.id)}, text);
+  const tag = (style, text, cls) => h('button', {class:'out ' + (cls || '') + (it.status === 'done' ? ' done' : ''), type:'button', style, onclick: () => openItem(it.id)}, it.status === 'done' ? [ic('ok', 14), h('span', {}, text)] : text);
   const name = it.title || 'Sem título';
   if (!r) { trk.append(tag('left:' + (Math.max(0, X(TODAY)) + 10) + 'px', name + ' · sem data', 'mu')); return row; }
   if (r.e < from) { trk.append(tag('left:10px', '← ' + name + ' · ' + fmt(r.s) + ' a ' + fmt(r.e), 'mu')); return row; }
@@ -972,7 +1001,7 @@ function tlItem(trkHost, it, from, to, px) {
   const line = () => h('span', {class:'ln' + (showAv ? ' wa' : ''), style:'width:' + Wd + 'px'}, fits ? h('span', {class:'stx'}, showAv ? h('span', {class:'avs'}, avs.map(avatar)) : null, mkOn ? mk(marcaOf(it)) : null, g && Wd >= BAR_FIT + 30 ? ic(g.icon, 16) : null, pre(), h('span', {class:'tx'}, label)) : null);
   const tip = name + (multiMarca() ? ' · ' + marcaOf(it).name : '') + (ct ? ' · ' + ct.name : '') + '\n' + fmt(r.s) + ' a ' + fmt(r.base) + (xd ? ' · estendida até ' + fmt(r.x) + ' (+' + xd + ' dias)' : '') + '\n' + st.name + ' · ' + leftText(r, it) + (warn ? '\n⚠ ' + warn : '') + '\nArraste para mover · puxe as pontas para mudar as datas';
   if (Wd > 0) {
-    const bar = h('div', {class:'bar ' + it.status + (aus ? ' aus' : '') + (xd && r.base < to ? ' xt' : ''), role:'button', tabindex:'0', style:'left:' + L + 'px;width:' + Math.max(Wd - (xd ? 0 : 2), 8) + 'px',
+    const bar = h('div', {class:'bar ' + it.status + (aus ? ' aus' : '') + (xd && r.base < to ? ' xt' : ''), 'data-it': it.id, role:'button', tabindex:'0', style:'left:' + L + 'px;width:' + Math.max(Wd - (xd ? 0 : 2), 8) + 'px',
       title: tip, 'aria-label': name + ', ' + fmt(r.s) + ' a ' + fmt(r.e) + ', ' + st.name + ', ' + leftText(r, it)},
       line(), h('span', {class:'fl', style:'width:' + fillW + 'px'}, line()),
       Wd > 300 && !aus ? h('span', {class:'lf'}, leftText(r, it)) : null,
@@ -1038,7 +1067,7 @@ function viewMes(board) {
 }
 function calChip(it) {
   const c = colorOf(it), ms = it.tipo === 'Marco', ev = it.tipo === 'Evento', xd = extDays(it);
-  return h('button', {class:'cc' + (it.status === 'done' ? ' done' : '') + (ms ? ' ms' : '') + (ev ? ' ev' : '') + (late(it) ? ' late' : '') + (xd ? ' xt' : ''), type:'button', style:'--c:' + c + ';--on:' + onColor(c),
+  return h('button', {class:'cc' + (it.status === 'done' ? ' done' : '') + (ms ? ' ms' : '') + (ev ? ' ev' : '') + (late(it) ? ' late' : '') + (xd ? ' xt' : ''), 'data-it': it.id, type:'button', style:'--c:' + c + ';--on:' + onColor(c),
     title: (it.title || 'Sem título') + ' · ' + (ev ? fmt(range(it).s) + ' a ' + fmt(range(it).e) : 'entrega ' + fmt(range(it).e)) + (xd ? ' · prazo estendido +' + xd + 'd' : '') + ' · ' + ST(it.status).name,
     onclick: ev2 => { ev2.stopPropagation(); if (modal.classList.contains('open')) { modal.classList.remove('open'); } openItem(it.id); }},
     h('i'), it.status === 'done' ? ic('ok', 12) : null, h('span', {class:'tx'}, (it.title || 'Sem título') + (ev && range(it).e > range(it).s ? ' · até ' + fmt(range(it).e) : '')), xd ? h('b', {}, '+' + xd + 'd') : null,
@@ -1069,7 +1098,7 @@ function viewQuadro(board) {
 function card(it) {
   const r = range(it), p = progress(it), f = frente(it.frente), pr = projeto(it.projeto), warn = depWarn(it);
   const c = colorOf(it);
-  const el = h('button', {class:'card', type:'button', draggable:'true', style:'--c:' + c, title: [f && f.name, pr && pr.name, r && leftText(r, it), warn].filter(Boolean).join(' · '), onclick: () => openItem(it.id)},
+  const el = h('button', {class:'card', 'data-it': it.id, type:'button', draggable:'true', style:'--c:' + c, title: [f && f.name, pr && pr.name, r && leftText(r, it), warn].filter(Boolean).join(' · '), onclick: () => openItem(it.id)},
     h('i', {class:'strip'}, r && !isAgenda(it) ? h('b', {style:'width:' + timeLeft(r, it).pct + '%'}) : null),
     /* a quem pertence: marca, frente e tipo de conteúdo, antes do título */
     h('div', {class:'kt'}, marcaVisivel() ? mk(marcaOf(it)) : null, f ? h('span', {}, f.name) : null, ctTag(it)),
@@ -1130,6 +1159,7 @@ function viewCarga(board) {
 const drawer = $('#drawer'), back = $('#back');
 function openItem(id, focusTitle) {
   const it0 = items[id]; if (!it0) return;
+  if (!state.open && !modal.classList.contains('open')) volta = document.activeElement;
   state.open = id; try { if (location.hash !== '#i-' + id) location.hash = 'i-' + id; } catch (e) {}
   const cur = () => items[id] || it0;
   const set = (patch, quiet) => change(id, patch, quiet);
@@ -1148,7 +1178,7 @@ function openItem(id, focusTitle) {
   head.append(h('div', {style:'display:flex;gap:6px;align-items:center'}, tpl,
     h('span', {style:'margin-left:auto;display:flex;gap:4px'},
       h('button', {class:'ghost', type:'button', onclick: () => { const c = clone(cur()); c.id = uid(); c.title = c.title + ' (cópia)'; c.comments = []; c.createdAt = c.updatedAt = Date.now(); c.by = me; c.createdBy = c.updatedBy = eu; addItem(c); openItem(c.id); toast('Tarefa duplicada'); }}, 'Duplicar'),
-      h('button', {class:'ghost', type:'button', style:'color:var(--red)', onclick: () => removeItem(id)}, 'Excluir'),
+      h('button', {class:'ghost', type:'button', style:'color:var(--red)', onclick: () => { const it = items[id]; if (it && confirm('Excluir a tarefa “' + (it.title || 'sem título') + '”? Ela sai do calendário de todo o time.')) removeItem(id); }}, 'Excluir tarefa'),
       h('button', {class:'btn sm ib', type:'button', 'aria-label':'Fechar', onclick: closeDrawer}, ic('x', 16)))), title);
   const body = h('div', {class:'db'});
 
@@ -1347,15 +1377,19 @@ function closeDrawer() {
   /* só descarta a tarefa nova que ficou totalmente em branco (sem título, conteúdo, responsáveis nem edições) */
   if (it && !String(it.title || '').trim() && !(it.blocks || []).length && !(it.comments || []).length && !(it.owners || []).length && (it.updatedAt || 0) - (it.createdAt || 0) < 1500) { delete items[id]; persistLocal(); clearTimeout(timers['items/' + id]); delete timers['items/' + id]; if (db) Promise.resolve().then(() => db.doc('items/' + id).delete()).catch(() => {}); }
   try { location.hash = state.view; } catch (e) {}
-  render();
+  render(); devolveFoco(id);
 }
+/* ao fechar um painel, o foco volta para onde estava (ou para a tarefa, se a tela foi redesenhada) */
+let volta = null;
+function devolveFoco(id) { const v = volta; volta = null; const alvo = v && v.isConnected ? v : (id && document.querySelector('[data-it="' + CSS.escape(id) + '"]')) || (v && v.id && document.getElementById(v.id)); if (alvo && alvo.focus) alvo.focus({preventScroll: true}); }
 
 /* ---------- configurações ---------- */
 const modal = $('#modal');
 function openCfg(foco) {
+  if (!modal.classList.contains('open') && !state.open) volta = document.activeElement;
   modal.textContent = ''; modal.dataset.k = 'cfg'; back.classList.add('open'); modal.classList.add('open');
   const sec = (t, ...k) => h('div', {}, h('h3', {}, t), ...k);
-  const listEditor = (arr, rowFn, addFn, addLabel) => { const box = h('div'); const draw = () => { box.textContent = ''; arr.forEach((x, i) => box.append(h('div', {class:'cfgrow'}, rowFn(x, i), h('button', {class:'ghost', type:'button', style:'display:inline-grid;place-items:center', 'aria-label':'Remover', onclick: () => { arr.splice(i, 1); saveCfg(); draw(); }}, ic('x', 16))))); box.append(h('button', {class:'btn sm', type:'button', onclick: () => { arr.push(addFn()); saveCfg(); draw(); const ins = box.querySelectorAll('input.f'); if (ins.length) ins[ins.length - 1].focus(); }}, addLabel)); }; draw(); return box; };
+  const listEditor = (arr, rowFn, addFn, addLabel) => { const box = h('div'); const draw = () => { box.textContent = ''; arr.forEach((x, i) => box.append(h('div', {class:'cfgrow'}, rowFn(x, i), h('button', {class:'ghost', type:'button', style:'display:inline-grid;place-items:center', 'aria-label':'Remover' + (x && x.name ? ' ' + x.name : ''), onclick: () => { if (x && x.name && !confirm('Remover “' + x.name + '”? As tarefas ligadas a ele continuam no calendário, mas perdem essa ligação.')) return; arr.splice(i, 1); saveCfg(); draw(); }}, ic('x', 16))))); box.append(h('button', {class:'btn sm', type:'button', onclick: () => { arr.push(addFn()); saveCfg(); draw(); const ins = box.querySelectorAll('input.f'); if (ins.length) ins[ins.length - 1].focus(); }}, addLabel)); }; draw(); return box; };
   const txt = (o, k, ph) => h('input', {class:'f', value: o[k] || '', placeholder: ph, 'aria-label': ph, oninput: ev => { o[k] = ev.target.value; saveCfg(); }});
   cfg.sprint = cfg.sprint || {prefix:'S', start:'', len:14};
   if (!cfg.marcas || !cfg.marcas.length) cfg.marcas = clone(MARCAS_PADRAO);
@@ -1367,6 +1401,7 @@ function openCfg(foco) {
     cfg.grupos.forEach((g, gi) => grBox.append(h('div', {class:'gbox'},
       h('div', {class:'cfgrow'}, h('span', {class:'gico'}, ic(g.icon || 'blog', 18)), txt(g, 'name', 'Nome do grupo'),
         sel(ICON_OPTS, g.icon || 'blog', v => { g.icon = v; saveCfg(); drawGr(); }, {'aria-label':'Ícone do grupo', style:'flex:0 0 130px'}),
+        sel([['', 'Sem responsável fixo']].concat(cfg.pessoas.map(p => [p.id, 'Responsável: ' + p.name])), (cfg.grupoDono || {})[g.id] || '', v => { cfg.grupoDono = Object.assign({}, cfg.grupoDono, {[g.id]: v}); saveCfg(); }, {'aria-label':'Responsável fixo dos conteúdos deste grupo', style:'flex:0 1 200px'}),
         h('button', {class:'ghost', type:'button', style:'display:inline-grid;place-items:center', 'aria-label':'Remover grupo', onclick: () => { const n = cfg.conteudos.filter(c => c.grupo === g.id).length; if (n && !confirm('Remover o grupo “' + g.name + '”? Os ' + n + ' tipos de conteúdo dele deixam de aparecer na escolha de conteúdo.')) return; cfg.grupos.splice(gi, 1); saveCfg(); drawGr(); }}, ic('x', 16))),
       listEditor(g.fields = g.fields || [], fd => [txt(fd, 'name', 'Nome do campo'), sel(FTYPES, fd.type, v => { fd.type = v; saveCfg(); drawGr(); }, {'aria-label':'Tipo do campo', style:'flex:0 0 130px'}), fd.type === 'selecao' ? h('input', {class:'f', value: (fd.options || []).join(', '), placeholder:'Opções separadas por vírgula', 'aria-label':'Opções', onchange: ev => { fd.options = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }}) : null], () => ({id: uid(), name:'', type:'texto'}), '+ Campo'))));
     grBox.append(h('button', {class:'btn sm', type:'button', onclick: () => { cfg.grupos.push({id: uid(), name:'', icon:'blog', fields:[]}); saveCfg(); drawGr(); const ins = grBox.querySelectorAll('.gbox > .cfgrow input.f'); if (ins.length) ins[ins.length - 1].focus(); }}, '+ Grupo de conteúdo'));
@@ -1384,7 +1419,10 @@ function openCfg(foco) {
     sec('Tipos de conteúdo', listEditor(cfg.conteudos, c => [txt(c, 'name', 'Nome do tipo'), sel(cfg.grupos.map(g => [g.id, g.name || 'Grupo sem nome']), c.grupo, v => { c.grupo = v; saveCfg(); }, {'aria-label':'Grupo do conteúdo'})], () => ({id: uid(), name:'', grupo:(cfg.grupos[0] || {}).id || ''}), '+ Tipo de conteúdo'),
       h('p', {class:'hint'}, 'Cada tipo pertence a um grupo, e o grupo define os campos que aparecem na tarefa.')),
     h('div', {id:'cfg-grupos'}, sec('Grupos de conteúdo e seus campos', grBox, h('p', {class:'hint'}, 'Renomeie, acrescente ou tire campos de cada grupo. Os valores já preenchidos nas tarefas continuam guardados.'))),
-    sec('Frentes de trabalho', listEditor(cfg.frentes, f => [h('input', {type:'color', value: f.color, 'aria-label':'Cor', oninput: ev => { f.color = ev.target.value; saveCfg(); }}), txt(f, 'name', 'Nome da frente')], () => ({id: uid(), name:'', color:'#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')}), '+ Frente')),
+    sec('Frentes de trabalho', listEditor(cfg.frentes, f => [h('input', {type:'color', value: f.color, 'aria-label':'Cor', oninput: ev => { f.color = ev.target.value; saveCfg(); }}), txt(f, 'name', 'Nome da frente'),
+        sel([['', 'Sem responsável fixo']].concat(cfg.pessoas.map(p => [p.id, 'Responsável: ' + p.name])), f.dono || '', v => { f.dono = v; saveCfg(); }, {'aria-label':'Responsável fixo da frente', style:'flex:0 1 220px'})],
+      () => ({id: uid(), name:'', color:'#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')}), '+ Frente'),
+      h('p', {class:'hint'}, 'Com um responsável fixo, toda tarefa que entra na frente já vem com essa pessoa como responsável, e ela é avisada.')),
     sec('Projetos', listEditor(cfg.projetos, p => [txt(p, 'name', 'Nome do projeto'), sel([['', 'Sem frente']].concat(cfg.frentes.map(f => [f.id, f.name])), p.frente, v => { p.frente = v; saveCfg(); }, {'aria-label':'Frente do projeto'})], () => ({id: uid(), name:'', frente: (cfg.frentes[0] || {}).id || ''}), '+ Projeto')),
     sec('Pessoas', listEditor(cfg.pessoas, p => [avatar(p.id) || h('span'), txt(p, 'name', 'Nome')], () => ({id: uid(), name:''}), '+ Pessoa')),
     sec('Tipos de tarefa', h('div', {class:'cfgrow'}, h('input', {class:'f', value: cfg.tipos.join(', '), 'aria-label':'Tipos', onchange: ev => { cfg.tipos = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }})), h('p', {class:'hint'}, '“Marco” vira um losango na linha do tempo. “Ausência” e “Evento” vão para a Agenda do time e “Ausência” entra no cálculo de carga.')),
@@ -1406,7 +1444,7 @@ function openCfg(foco) {
   if (sx) { sx.scrollIntoView({block:'start'}); if (foco === 'marca') { const add = [...sx.querySelectorAll('button.btn.sm')].pop(); if (add) { add.click(); const rows = sx.querySelectorAll('.cfgrow'), last = rows[rows.length - 1], i = last && last.querySelector('input.f'); if (i) i.focus(); } } else { const i = sx.querySelector('input.f'); if (i) i.focus({preventScroll: true}); } }
   else modal.querySelector('input.f').focus();
 }
-function closeCfg() { modal.classList.remove('open'); if (!state.open) back.classList.remove('open'); syncFilters(); render(); }
+function closeCfg() { modal.classList.remove('open'); if (!state.open) back.classList.remove('open'); syncFilters(); render(); if (!state.open) devolveFoco(); }
 
 /* ---------- avisos ----------
    O que pede atenção para quem está usando: prazos chegando, atrasos, bloqueios (sempre visíveis enquanto valerem)
@@ -1428,6 +1466,8 @@ function avisos() {
       if (it.status === 'blocked') out.push({k:'blk:' + it.id, id: it.id, ic:'alerta', crit: true, titulo: t, txt: 'Bloqueada', ord: 0});
     }
     if (mine && it.createdBy && it.createdBy !== eu && (it.createdAt || 0) > Math.max(seen, lim)) out.push({k:'nova:' + it.id, id: it.id, ic:'mais', titulo: t, txt: (nomeDe(it.createdBy) || 'Alguém') + ' criou com você como responsável', ord: 2, at: it.createdAt, novo: true});
+    const novaP = mine && it.createdBy && it.createdBy !== eu && (it.createdAt || 0) > Math.max(seen, lim), ad = mine && (it.added || {})[eu];
+    if (ad && ad.by && ad.by !== eu && (ad.at || 0) > Math.max(seen, lim) && !novaP) out.push({k:'add:' + it.id + ':' + ad.at, id: it.id, ic:'mais', titulo: t, txt: (nomeDe(ad.by) || 'Alguém') + ' adicionou você como responsável', ord: 2, at: ad.at, novo: true});
     /* só quem está na tarefa recebe aviso: menção a alguém de fora não avisa ninguém */
     if (mine) (it.comments || []).forEach(c => {
       if (c.pid === eu || (c.at || 0) <= Math.max(seen, lim)) return;
@@ -1436,14 +1476,18 @@ function avisos() {
     });
     if (mine) (it.extensions || []).forEach(e => { if (e.pid && e.pid !== eu && (e.at || 0) > Math.max(seen, lim)) out.push({k:'ext:' + it.id + ':' + e.at, id: it.id, ic:'estende', titulo: t, txt: (nomeDe(e.pid) || 'Alguém') + ' estendeu o prazo até ' + fmt(dn(e.to)), ord: 2, at: e.at, novo: true}); });
   });
-  return out.sort((a, b) => a.ord - b.ord || (b.at || 0) - (a.at || 0));
+  /* novidades (alguém te incluiu, comentou, estendeu prazo) vêm antes dos alertas de prazo, que ficam sempre ali */
+  return out.sort((a, b) => (b.novo ? 1 : 0) - (a.novo ? 1 : 0) || a.ord - b.ord || (b.at || 0) - (a.at || 0));
 }
-const popAv = $('#avisos'), bAv = $('#bav');
+const popAv = $('#avisos'), bAv = $('#bav'); let avKnown = null;
 function renderAvisos() {
   if (!bAv) return;
   const list = cfg ? avisos() : [], old = bAv.querySelector('.bdg'); if (old) old.remove();
   if (list.length) bAv.append(h('span', {class:'bdg' + (list.some(a => a.crit || a.novo) ? '' : ' calm'), 'aria-hidden':'true'}, list.length > 99 ? '99+' : String(list.length)));
   bAv.setAttribute('aria-label', list.length ? 'Avisos: ' + list.length : 'Avisos: nenhum');
+  /* com o calendário aberto, ser incluído numa tarefa aparece na hora, além do sino */
+  if (avKnown) { const chegou = list.find(a => (a.k.startsWith('add:') || a.k.startsWith('nova:')) && !avKnown.has(a.k)); if (chegou) { toast(chegou.txt.replace(' como responsável', '') + ': ' + chegou.titulo); bAv.classList.add('ping'); setTimeout(() => bAv.classList.remove('ping'), 1600); } }
+  avKnown = new Set(list.map(a => a.k));
   /* notificação do sistema: só o que for novo desde a última vez, enquanto o calendário está aberto */
   const s = avState();
   if (s.push && 'Notification' in window && Notification.permission === 'granted') {
@@ -1512,6 +1556,7 @@ $('#fq').addEventListener('input', e => { state.q = e.target.value; render(); })
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && popAv.classList.contains('open')) { fechaAvisos(); bAv.focus(); return; }
   if (e.key === 'Escape') { if (modal.classList.contains('open')) closeCfg(); else if (state.open) closeDrawer(); return; }
+  if (e.key === 'Tab') { const dlg = modal.classList.contains('open') ? modal : state.open ? drawer : null; if (dlg) { const fs = [...dlg.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x => !x.disabled && x.getClientRects().length); if (fs.length) { const a = fs[0], z = fs[fs.length - 1]; if (!dlg.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } } return; }
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if (typing || e.ctrlKey || e.metaKey || e.altKey || state.open || !cfg || locked()) return;
   if (e.key === '/') { e.preventDefault(); $('#fq').focus(); }
