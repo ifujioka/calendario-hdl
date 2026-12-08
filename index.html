@@ -131,9 +131,12 @@ button.st:hover{border-color:var(--ac)}
 .tabs button{border:0;background:none;border-radius:7px;padding:5px 13px;font-weight:700;font-size:14px;white-space:nowrap;color:var(--mu)}.tabs button:hover{color:var(--ink)}
 .tabs button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 2px rgba(31,26,22,.14),inset 0 -2px 0 var(--ac)}
 .seg2{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--sf)}
-.seg2 button{border:0;background:none;padding:5px 11px;font-weight:700;font-size:13px;min-height:32px;color:var(--mu)}.seg2 button+button{border-left:1px solid var(--ln)}
+.seg2 button{border:0;background:none;padding:5px 11px;font-weight:700;font-size:13px;min-height:34px;color:var(--mu)}.seg2 button+button{border-left:1px solid var(--ln)}
 .seg2 button[aria-pressed=true]{background:var(--hov);color:var(--ink)}
 .nav{display:inline-flex;align-items:center;gap:4px}
+.nav .btn.sm{min-height:36px;border-radius:8px}.nav .btn.sm.ib{width:36px}
+.tabs button{min-height:30px;display:inline-flex;align-items:center}
+.mbar button{min-height:30px}.mbar .mbadd{width:30px}
 .nav b{font-size:14px;min-width:120px;text-align:center}
 
 .board{flex:1;min-height:0;margin:12px 20px 16px;background:var(--sf);border-radius:12px;border:1px solid var(--ln);overflow:auto;position:relative}
@@ -214,8 +217,8 @@ button.st:hover{border-color:var(--ac)}
 .av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:hsl(var(--h) 45% 40%);color:#fff;font-size:10.5px;font-weight:800;box-shadow:0 0 0 2px var(--sf);flex:none}
 .av.ph{background:transparent;overflow:hidden;padding:0}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
-.eub{display:inline-flex;align-items:center;gap:8px;padding-left:6px}
-.eub .av{width:26px;height:26px}
+.eub{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 5px}
+.eub .av{width:24px;height:24px}
 .eugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0 18px}
 .eup{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);padding:8px 10px;font-family:var(--fh);font-size:15px;font-weight:800;color:var(--ink);text-align:left;cursor:pointer}
 .eup:hover{background:var(--hov)}
@@ -303,6 +306,9 @@ aside.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transitio
 .ttl{font-size:24px;font-weight:800;border:0;background:none;padding:2px 0;width:100%;line-height:1.2;border-bottom:2px solid transparent}
 .ttl:focus{outline:0;border-bottom-color:var(--ac)}
 .db{padding:16px 22px 28px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+/* arrastar no calendário */
+.cc[draggable=true]{cursor:grab}.cc[draggable=true]:active{cursor:grabbing}
+.dc.over{background:var(--hov);box-shadow:inset 0 0 0 2px var(--ac)}
 /* lista estilo Loop */
 .lp{max-width:1180px;margin:0 auto;padding:22px 26px 40px;display:flex;flex-direction:column;gap:18px}
 .lph{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}.lph h2{margin:0;font:800 22px/1.2 var(--fh)}.lph .hint{margin:4px 0 0}.lph>div:first-child{flex:1 1 320px}
@@ -312,6 +318,7 @@ aside.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transitio
 .lpt{border:1px solid var(--ln);border-radius:10px;background:var(--sf);overflow:hidden}
 .lpr{display:grid;grid-template-columns:36px minmax(220px,1fr) 110px 70px 150px 130px minmax(110px,180px);align-items:center;gap:10px;padding:6px 12px;border-top:1px solid var(--ln2);min-height:44px}.lpr:first-child{border-top:0}
 .lpr:not(.lphd):not(.lpnew):hover{background:var(--hov)}
+.lphd>:nth-child(4),.lpr>.num{text-align:right}.lph{align-items:center}
 .lphd{min-height:34px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
 .lpck{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
 .lpn{border:0;background:none;padding:4px 0;font:600 15px/1.35 var(--fb);color:var(--ink);text-align:left;cursor:pointer}.lpn:hover{text-decoration:underline;text-decoration-color:var(--mu)}
@@ -380,7 +387,7 @@ aside.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transitio
   /* no celular o topo rola junto e o calendário ganha a tela inteira */
   html,body{height:auto}
   body{overflow:auto}
-  .spr{white-space:nowrap}
+  .spr{white-space:nowrap;flex-wrap:wrap;max-width:100%;row-gap:4px;padding-block:5px}
   .board{flex:none;height:calc(100dvh - 20px);min-height:420px;margin:8px 10px 10px;border-radius:10px}
   aside{left:0;top:0;width:100%;max-height:none;height:100%;border-radius:0;transform:translateY(16px)}
   aside.open{transform:none}
@@ -1100,14 +1107,26 @@ function viewMes(board) {
     its.slice(0, 3).forEach(it => cell.append(calChip(it)));
     if (its.length > 3) cell.append(h('button', {class:'more', type:'button', onclick: () => openDay(n, its)}, '+' + (its.length - 3) + ' mais'));
     cell.addEventListener('click', ev => { if (ev.target === cell || ev.target.closest('.dct')) newItem({start: n, len: 1}); });
+    /* arrastar um card para outro dia muda a entrega (e o início, mantendo a duração) */
+    cell.addEventListener('dragover', ev => { if (!ev.dataTransfer.types.includes('text/plain')) return; ev.preventDefault(); ev.dataTransfer.dropEffect = 'move'; cell.classList.add('over'); });
+    cell.addEventListener('dragleave', ev => { if (!cell.contains(ev.relatedTarget)) cell.classList.remove('over'); });
+    cell.addEventListener('drop', ev => { ev.preventDefault(); cell.classList.remove('over'); moveDia(ev.dataTransfer.getData('text/plain'), n); });
     grid.append(cell);
   }
   wrap.append(grid);
   board.append(wrap);
 }
+function moveDia(id, n) {
+  const it = items[id], r = it && range(it); if (!r) return;
+  const d = n - (it.tipo === 'Evento' ? r.s : r.base); if (!d) return;
+  const old = {start: it.start, end: it.end, ext: it.ext || '', cf: clone(it.cf || {})}, p = {start: ds(r.s + d), end: ds(r.base + d)};
+  if (it.ext) p.ext = ds(dn(it.ext) + d);
+  if (it.cf && it.cf.pub && dn(it.cf.pub) === r.base) p.cf = Object.assign({}, it.cf, {pub: ds(r.base + d)});
+  change(id, p); toast('“' + (it.title || 'Sem título') + '” movida para ' + fmt(r.base + d), () => change(id, old));
+}
 function calChip(it) {
   const c = colorOf(it), ms = it.tipo === 'Marco', ev = it.tipo === 'Evento', xd = extDays(it);
-  return h('button', {class:'cc' + (it.status === 'done' ? ' done' : '') + (ms ? ' ms' : '') + (ev ? ' ev' : '') + (late(it) ? ' late' : '') + (xd ? ' xt' : ''), 'data-it': it.id, type:'button', style:'--c:' + c + ';--on:' + onColor(c),
+  return h('button', {class:'cc' + (it.status === 'done' ? ' done' : '') + (ms ? ' ms' : '') + (ev ? ' ev' : '') + (late(it) ? ' late' : '') + (xd ? ' xt' : ''), 'data-it': it.id, type:'button', draggable:'true', ondragstart: e => { e.dataTransfer.setData('text/plain', it.id); e.dataTransfer.effectAllowed = 'move'; }, style:'--c:' + c + ';--on:' + onColor(c),
     title: (it.title || 'Sem título') + ' · ' + (ev ? fmt(range(it).s) + ' a ' + fmt(range(it).e) : 'entrega ' + fmt(range(it).e)) + (xd ? ' · prazo estendido +' + xd + 'd' : '') + ' · ' + ST(it.status).name,
     onclick: ev2 => { ev2.stopPropagation(); if (modal.classList.contains('open')) { modal.classList.remove('open'); } openItem(it.id); }},
     h('i'), it.status === 'done' ? ic('ok', 12) : null, h('span', {class:'tx'}, (it.title || 'Sem título') + (ev && range(it).e > range(it).s ? ' · até ' + fmt(range(it).e) : '')), xd ? h('b', {}, '+' + xd + 'd') : null,
