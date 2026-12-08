@@ -25,6 +25,12 @@
 [data-tema=tio] .az b:nth-child(3){background:#1D25AD;box-shadow:none}
 /* cor própria: marca nova sem guia; a cor dela assume o lugar do dourado e o resto segue o guia HDL */
 [data-tema=cor]{--gold:var(--mc);--orange:var(--mc);--lilas:var(--mc);--roxo:color-mix(in srgb,var(--mc) 70%,#000);--pessego:color-mix(in srgb,var(--mc) 22%,#fff);--ac:var(--mc);--acink:var(--mcink);--focus:color-mix(in srgb,var(--mc) 72%,#000);--hov:color-mix(in srgb,var(--mc) 9%,#fff);--bg:color-mix(in srgb,var(--mc) 3%,#FAFAF9);--sf:#FFFFFF;--soft:color-mix(in srgb,var(--mc) 5%,#fff);--ink:#2B2B2B;--mu:#626262;--ln:#E2E2E2;--ln2:#EFEFEF;--now:color-mix(in srgb,var(--mc) 85%,#000);--xt:var(--mc);--xtink:color-mix(in srgb,var(--mc) 65%,#000);--hd:color-mix(in srgb,var(--mc) 12%,#fff);--band:color-mix(in srgb,var(--mc) 7%,transparent);--fh:"Nunito",system-ui,sans-serif;--fb:"Roboto",system-ui,sans-serif;font-family:var(--fb)}
+/* Única: vermelho e preto. Vermelho nas ações e destaques, preto no texto, nos títulos e no foco */
+[data-tema=unica]{--gold:#D4302B;--orange:#D4302B;--lilas:#8C1D18;--roxo:#141414;--pessego:#F6D5D3;--ac:#D4302B;--acink:#FFFFFF;--focus:#141414;--hov:#FBEDEC;--bg:#F7F6F6;--sf:#FFFFFF;--soft:#FBF3F2;--ink:#141414;--mu:#5C5C5C;--ln:#E3E0E0;--ln2:#EFEDED;--now:#141414;--xt:#D4302B;--xtink:#8C1D18;--hd:#F7E1DF;--band:rgba(212,48,43,.06);--sh:0 10px 30px rgba(20,20,20,.22);--fh:"Roboto",system-ui,sans-serif;--fb:"Roboto",system-ui,sans-serif;font-family:var(--fb)}
+[data-tema=unica] header{border-top-color:#141414}
+[data-tema=unica] h1,aside[data-tema=unica] .ttl{font-weight:800;letter-spacing:-.015em;color:#141414}
+[data-tema=unica] .az b:nth-child(2){background:#141414}
+[data-tema=unica] .az b:nth-child(3){background:#8C1D18}
 /* tarefa HDL aberta com a página no tema TIO: o pop-up volta ao guia HDL */
 aside[data-tema=hdl]{--gold:#FFB300;--orange:#FF6D00;--lilas:#B247E6;--roxo:#7B00B2;--pessego:#FFD1AD;--ac:#FFB300;--acink:#1F1A16;--focus:#7B00B2;--hov:#FFF4E2;--bg:#FAF8F5;--sf:#FFFFFF;--soft:#FFF7EF;--ink:#3B3B3B;--mu:#6B6B6B;--ln:#E3E3E3;--ln2:#F0EEEC;--now:#FF6D00;--xt:#FF6D00;--xtink:#B34A00;--hd:#FFF0D1;--band:rgba(255,179,0,.07);--sh:0 10px 30px rgba(40,20,0,.2);--fh:"Nunito",system-ui,sans-serif;--fb:"Roboto",system-ui,sans-serif;font-family:var(--fb)}
 /* guia HDL: o mundo é claro. O time usa de dia, no escritório e no Teams, então o tema não segue o modo escuro do sistema. */
@@ -189,6 +195,7 @@ button.st:hover{border-color:var(--ac)}
 .bar.done .tx{text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--mu) 70%,transparent)}
 .bar.done .stx>.ic{color:var(--ok)}
 .bar.done .av,.bar.done .mk{opacity:.6}
+.bar .dz{margin-left:8px;font-size:12px;font-weight:600;color:var(--ok);white-space:nowrap;text-decoration:none}
 .bar.blocked{box-shadow:inset 0 0 0 2.5px var(--red)}
 .bar.aus{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,var(--sf)) 0 6px,color-mix(in srgb,var(--c) 12%,var(--sf)) 6px 12px);color:var(--ink);border:1px dashed var(--c)}
 .bar.aus .fl{display:none}
@@ -553,7 +560,8 @@ function ic(name, size) {
    "tema" troca a identidade visual da página: hdl (padrão) ou tio (guia da TIO). */
 const MARCAS_PADRAO = [
   {id:'hdl', name:'HDL', full:'Hora do Lar', color:'#FE9400', tema:'hdl'},
-  {id:'tio', name:'TIO', full:'Trabalho Intermitente Online', color:'#1F4999', tema:'tio'}];
+  {id:'tio', name:'TIO', full:'Trabalho Intermitente Online', color:'#1F4999', tema:'tio'},
+  {id:'unica', name:'Única', full:'Tecnologia Única', color:'#D4302B', tema:'unica'}];
 const GRUPOS = [
   {id:'social', name:'Social e vídeo', icon:'social', fields:[{id:'canal', name:'Canal', type:'selecao', options:['Instagram','TikTok','LinkedIn','YouTube','Facebook']}, {id:'pub', name:'Publicação', type:'data'}, {id:'link', name:'Link do post', type:'link'}]},
   {id:'blog', name:'Blog e SEO', icon:'blog', fields:[{id:'kw', name:'Palavra-chave', type:'texto'}, {id:'redator', name:'Redação', type:'pessoa'}, {id:'pauta', name:'Pauta ou briefing', type:'link'}, {id:'url', name:'Endereço (URL)', type:'link'}, {id:'pub', name:'Publicação', type:'data'}]},
@@ -569,6 +577,10 @@ const marcas = () => (cfg && cfg.marcas && cfg.marcas.length) ? cfg.marcas : MAR
 const conteudos = () => (cfg && cfg.conteudos && cfg.conteudos.length) ? cfg.conteudos : CONTEUDOS_PADRAO;
 const marca = id => marcas().find(m => m.id === id) || null;
 const marcaOf = it => marca(it.marca) || marcas()[0];
+/* uma tarefa pode ser de mais de uma marca: "marca" é a principal (cor, visual e nome da sprint) e "marcas" guarda todas */
+const marcasOf = it => { const l = (it.marcas || []).map(marca).filter(Boolean); return l.length ? l : [marcaOf(it)]; };
+const daMarca = (it, id) => marcasOf(it).some(m => m.id === id);
+const hojeISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const conteudoOf = it => it.conteudo ? conteudos().find(c => c.id === it.conteudo) || null : null;
 const grupos = () => (cfg && cfg.grupos && cfg.grupos.length) ? cfg.grupos : GRUPOS;
 const grupo = id => grupos().find(g => g.id === id) || null;
@@ -585,12 +597,13 @@ function migraV2() {
 }
 const multiMarca = () => marcas().length > 1;
 /* a etiqueta de marca em barras, cartões e chips só aparece quando há tarefas de mais de uma marca: antes disso, é ruído */
-const calcMarcaVisivel = () => { state.mkVis = multiMarca() && state.marca === 'all' && new Set(Object.values(items).filter(i => !isAgenda(i)).map(i => marcaOf(i).id)).size > 1; };
+const calcMarcaVisivel = () => { const its = Object.values(items).filter(i => !isAgenda(i)); state.mkVis = multiMarca() && ((state.marca === 'all' && new Set(its.map(i => marcaOf(i).id)).size > 1) || its.some(i => marcasOf(i).length > 1)); };
+const mksDe = it => marcasOf(it).map(m => mk(m));
 const marcaVisivel = () => !!state.mkVis;
 function mk(m, n) { return m ? h('span', {class:'mk', style:'--m:' + m.color, title: m.full || m.name}, m.name || '?', n != null ? h('b', {}, String(n)) : null) : null; }
 function ctTag(it) { const c = conteudoOf(it), g = c && grupo(c.grupo); return c ? h('span', {class:'ct', title: (g ? g.name + ': ' : '') + c.name}, g ? ic(g.icon) : null, c.name) : null; }
 /* tema visual: a página segue a marca escolhida no filtro; a gaveta segue a marca da tarefa */
-const temaDe = id => { const m = marca(id); return m && (m.tema === 'tio' || m.tema === 'cor') ? m.tema : ''; };
+const temaDe = id => { const m = marca(id); return m && ['tio', 'cor', 'unica'].includes(m.tema) ? m.tema : ''; };
 function vestir(el, m, t) {
   if (t) el.dataset.tema = t; else delete el.dataset.tema;
   if (t === 'cor' && m) { el.style.setProperty('--mc', m.color); el.style.setProperty('--mcink', onColor(m.color)); } else { el.style.removeProperty('--mc'); el.style.removeProperty('--mcink'); }
@@ -674,6 +687,10 @@ function change(id, patch, quiet) {
     if (falta.length) patch.owners = (nx.owners || []).concat(falta);
   }
   /* quem entra como responsável por ação de outra pessoa recebe aviso no sino */
+  if ('status' in patch && !('doneAt' in patch)) {
+    if (patch.status === 'done' && old.status !== 'done') patch.doneAt = old.doneAt || hojeISO();
+    else if (patch.status !== 'done' && old.status === 'done') patch.doneAt = '';
+  }
   if (patch.owners) {
     const novos = patch.owners.filter(x => !(old.owners || []).includes(x) && x !== eu);
     if (novos.length) { const ad = Object.assign({}, old.added); novos.forEach(x => { ad[x] = {by: eu || '', at: Date.now()}; }); patch.added = ad; }
@@ -743,14 +760,14 @@ function late(it) { const r = range(it); return r && r.e < TODAY && it.status !=
 function depWarn(it) { const r = range(it); if (!r) return null; const bad = (it.deps || []).map(d => items[d]).filter(d => d && d.status !== 'done' && range(d) && range(d).e >= r.s); return bad.length ? 'Depende de “' + bad.map(b => b.title).join('”, “') + '”, que termina depois do início' : null; }
 function pass(it) {
   if (state.frente !== 'all' && (state.frente === 'agenda' ? !isAgenda(it) : it.frente !== state.frente || isAgenda(it))) return false;
-  if (state.marca !== 'all' && !isAgenda(it) && marcaOf(it).id !== state.marca) return false;
+  if (state.marca !== 'all' && !isAgenda(it) && !daMarca(it, state.marca)) return false;
   if (state.pessoa === 'none' && (it.owners || []).length) return false;
   if (state.pessoa !== 'all' && state.pessoa !== 'none' && !(it.owners || []).includes(state.pessoa)) return false;
   if (state.status === 'late') { if (!late(it)) return false; }
   else if (state.status === 'ext') { if (!extDays(it)) return false; }
   else if (state.status !== 'all' && it.status !== state.status) return false;
   if (state.hide && it.status === 'done') return false;
-  if (state.q) { const q = state.q.toLowerCase(), c = conteudoOf(it); if (!((it.title || '') + ' ' + (it.tags || []).join(' ') + ' ' + (it.tipo || '') + ' ' + marcaOf(it).name + ' ' + (c ? c.name : '')).toLowerCase().includes(q)) return false; }
+  if (state.q) { const q = state.q.toLowerCase(), c = conteudoOf(it); if (!((it.title || '') + ' ' + (it.tags || []).join(' ') + ' ' + (it.tipo || '') + ' ' + marcasOf(it).map(m => m.name).join(' ') + ' ' + (c ? c.name : '')).toLowerCase().includes(q)) return false; }
   return true;
 }
 const visible = () => Object.values(items).filter(pass);
@@ -769,7 +786,7 @@ function sprintPrefix(mid) {
 function sprintAt(n, mid) { const s = cfg.sprint || {}, st = dn(s.start); if (st == null || n == null || n < st) return null; return sprintK(Math.floor((n - st) / Math.max(1, +s.len || 14)), mid); }
 /* sprint principal: tudo do time que acontece nela (todas as marcas), e quanto é de cada marca */
 const sprintItems = s => Object.values(items).filter(it => !isAgenda(it) && range(it) && range(it).s <= s.b && range(it).e >= s.a);
-const brandMix = list => marcas().map(m => ({m, n: list.filter(it => marcaOf(it).id === m.id).length})).filter(x => x.n);
+const brandMix = list => marcas().map(m => ({m, n: list.filter(it => daMarca(it, m.id)).length})).filter(x => x.n);
 function openSprint(k) {
   const s = sprintK(k), list = sprintItems(s), mix = brandMix(list), cur = TODAY >= s.a && TODAY <= s.b;
   modal.textContent = ''; modal.dataset.k = 'sprint'; back.classList.add('open'); modal.classList.add('open');
@@ -783,7 +800,7 @@ function openSprint(k) {
     h('div', {}, list.length ? [
       h('div', {class:'mixbar', role:'img', 'aria-label': mix.map(x => x.m.name + ': ' + x.n).join(', ')}, mix.map(x => h('i', {style:'flex:' + x.n + ';background:' + x.m.color, title: x.m.name + ': ' + x.n}))),
       h('div', {class:'mixleg'}, mix.map(x => h('span', {class:'hint', style:'display:inline-flex;gap:6px;align-items:center'}, mk(x.m), x.n + (x.n > 1 ? ' tarefas' : ' tarefa')))),
-      marcas().map(m => { const its = sortE(list.filter(it => marcaOf(it).id === m.id)); return its.length ? h('div', {}, h('h3', {style:'display:flex;gap:8px;align-items:center'}, mk(m), m.full || m.name, h('span', {class:'hint'}, its.filter(it => it.status === 'done').length + ' de ' + its.length + ' concluídas')), h('div', {class:'daylist', style:'margin-top:0'}, its.map(it => { const c = calChip(it); c.querySelectorAll('.mk').forEach(x => x.remove()); return c; }))) : null; })
+      marcas().map(m => { const its = sortE(list.filter(it => daMarca(it, m.id))); return its.length ? h('div', {}, h('h3', {style:'display:flex;gap:8px;align-items:center'}, mk(m), m.full || m.name, h('span', {class:'hint'}, its.filter(it => it.status === 'done').length + ' de ' + its.length + ' concluídas')), h('div', {class:'daylist', style:'margin-top:0'}, its.map(it => { const c = calChip(it); c.querySelectorAll('.mk').forEach(x => x.remove()); return c; }))) : null; })
     ] : h('p', {class:'hint', style:'margin-top:16px'}, 'Nenhuma tarefa nesta sprint.')));
   const f = modal.querySelector('button'); if (f) f.focus();
 }
@@ -879,6 +896,8 @@ function renderNow() {
   if (locked()) { board.textContent = ''; board.append(gateView()); return; }
   if (!cfg) { board.textContent = ''; board.append(state.mode === 'loading' ? h('div', {class:'empty'}, h('p', {class:'hint'}, 'Carregando o calendário…')) : emptyState()); return; }
   if (!(cfg.seeds || []).includes('v2')) migraV2();
+  /* uma vez: a marca Única entra na lista de quem já tinha marcas salvas */
+  if (!(cfg.seeds || []).includes('v3')) { cfg.seeds = cfg.seeds || []; if (cfg.marcas && cfg.marcas.length && !cfg.marcas.some(m => m.id === 'unica' || (m.name || '').toLowerCase() === 'única')) cfg.marcas.push(clone(MARCAS_PADRAO[2])); cfg.seeds.push('v3'); saveCfg(); }
   calcMarcaVisivel(); renderHead(); renderAvisos(); renderTools(); renderEu();
   const sl = board.scrollLeft, stp = board.scrollTop, sameView = board.dataset.v === state.view + state.zoom;
   board.textContent = ''; board.dataset.v = state.view + state.zoom;
@@ -995,11 +1014,12 @@ function tlItem(trkHost, it, from, to, px) {
   const st = ST(it.status), xd = extDays(it), warn = depWarn(it), aus = it.tipo === 'Ausência';
   const pre = () => [warn ? ic('alerta', 14) : null, it.status === 'done' ? ic('ok', 14) : null];
   const label = name + (aus && pessoa((it.owners || [])[0]) ? ' · ' + pessoa(it.owners[0]).name : '');
+  const dzN = it.status === 'done' && it.doneAt ? dn(it.doneAt) : null, dz = dzN != null ? 'concluída ' + fmt(dzN) : '';
   const avs = !aus ? (it.owners || []).slice(0, 3) : [], avW = avs.length ? 26 + (avs.length - 1) * 18 + 10 : 0;
   const fits = Wd >= BAR_FIT, showAv = avs.length && Wd >= avW + 90;
   const mkOn = !aus && marcaVisivel() && Wd >= BAR_FIT + 60, ct = conteudoOf(it), g = ct && grupo(ct.grupo);
-  const line = () => h('span', {class:'ln' + (showAv ? ' wa' : ''), style:'width:' + Wd + 'px'}, fits ? h('span', {class:'stx'}, showAv ? h('span', {class:'avs'}, avs.map(avatar)) : null, mkOn ? mk(marcaOf(it)) : null, g && Wd >= BAR_FIT + 30 ? ic(g.icon, 16) : null, pre(), h('span', {class:'tx'}, label)) : null);
-  const tip = name + (multiMarca() ? ' · ' + marcaOf(it).name : '') + (ct ? ' · ' + ct.name : '') + '\n' + fmt(r.s) + ' a ' + fmt(r.base) + (xd ? ' · estendida até ' + fmt(r.x) + ' (+' + xd + ' dias)' : '') + '\n' + st.name + ' · ' + leftText(r, it) + (warn ? '\n⚠ ' + warn : '') + '\nArraste para mover · puxe as pontas para mudar as datas';
+  const line = () => h('span', {class:'ln' + (showAv ? ' wa' : ''), style:'width:' + Wd + 'px'}, fits ? h('span', {class:'stx'}, showAv ? h('span', {class:'avs'}, avs.map(avatar)) : null, mkOn ? mksDe(it) : null, g && Wd >= BAR_FIT + 30 ? ic(g.icon, 16) : null, pre(), h('span', {class:'tx'}, label), dz ? h('span', {class:'dz'}, dz) : null) : null);
+  const tip = name + (multiMarca() ? ' · ' + marcasOf(it).map(m => m.name).join(' + ') : '') + (ct ? ' · ' + ct.name : '') + '\n' + fmt(r.s) + ' a ' + fmt(r.base) + (xd ? ' · estendida até ' + fmt(r.x) + ' (+' + xd + ' dias)' : '') + '\n' + (dz ? 'Concluída em ' + fmt(dzN) : st.name + ' · ' + leftText(r, it)) + (warn ? '\n⚠ ' + warn : '') + '\nArraste para mover · puxe as pontas para mudar as datas';
   if (Wd > 0) {
     const bar = h('div', {class:'bar ' + it.status + (aus ? ' aus' : '') + (xd && r.base < to ? ' xt' : ''), 'data-it': it.id, role:'button', tabindex:'0', style:'left:' + L + 'px;width:' + Math.max(Wd - (xd ? 0 : 2), 8) + 'px',
       title: tip, 'aria-label': name + ', ' + fmt(r.s) + ' a ' + fmt(r.e) + ', ' + st.name + ', ' + leftText(r, it)},
@@ -1017,7 +1037,7 @@ function tlItem(trkHost, it, from, to, px) {
       trk.append(h('div', {class:'ext', style:'left:' + X(xs) + 'px;width:' + Math.max(xw - 2, 8) + 'px', title:'Prazo estendido em ' + xd + ' dias (era ' + fmt(r.base) + ')'}, h('span', {class:'fl', style:'width:' + xf + 'px'}), xw > 40 ? h('span', {}, '+' + xd + 'd') : null));
     }
   }
-  if (!fits) trk.append(tag('left:' + (X(Math.min(r.e, to) + 1) + 8) + 'px', label));
+  if (!fits) trk.append(tag('left:' + (X(Math.min(r.e, to) + 1) + 8) + 'px', label + (dz ? ' · ' + dz : '')));
   return row;
 }
 function dragBar(bar, it, r, px, from) {
@@ -1071,7 +1091,7 @@ function calChip(it) {
     title: (it.title || 'Sem título') + ' · ' + (ev ? fmt(range(it).s) + ' a ' + fmt(range(it).e) : 'entrega ' + fmt(range(it).e)) + (xd ? ' · prazo estendido +' + xd + 'd' : '') + ' · ' + ST(it.status).name,
     onclick: ev2 => { ev2.stopPropagation(); if (modal.classList.contains('open')) { modal.classList.remove('open'); } openItem(it.id); }},
     h('i'), it.status === 'done' ? ic('ok', 12) : null, h('span', {class:'tx'}, (it.title || 'Sem título') + (ev && range(it).e > range(it).s ? ' · até ' + fmt(range(it).e) : '')), xd ? h('b', {}, '+' + xd + 'd') : null,
-    !isAgenda(it) && marcaVisivel() ? mk(marcaOf(it)) : null);
+    !isAgenda(it) && marcaVisivel() ? mksDe(it) : null);
 }
 function openDay(n, its) {
   modal.textContent = ''; modal.dataset.k = ''; back.classList.add('open'); modal.classList.add('open');
@@ -1098,10 +1118,10 @@ function viewQuadro(board) {
 function card(it) {
   const r = range(it), p = progress(it), f = frente(it.frente), pr = projeto(it.projeto), warn = depWarn(it);
   const c = colorOf(it);
-  const el = h('button', {class:'card', 'data-it': it.id, type:'button', draggable:'true', style:'--c:' + c, title: [f && f.name, pr && pr.name, r && leftText(r, it), warn].filter(Boolean).join(' · '), onclick: () => openItem(it.id)},
+  const el = h('button', {class:'card', 'data-it': it.id, type:'button', draggable:'true', style:'--c:' + c, title: [f && f.name, pr && pr.name, it.status === 'done' && it.doneAt ? 'concluída ' + fmt(dn(it.doneAt)) : r && leftText(r, it), warn].filter(Boolean).join(' · '), onclick: () => openItem(it.id)},
     h('i', {class:'strip'}, r && !isAgenda(it) ? h('b', {style:'width:' + timeLeft(r, it).pct + '%'}) : null),
     /* a quem pertence: marca, frente e tipo de conteúdo, antes do título */
-    h('div', {class:'kt'}, marcaVisivel() ? mk(marcaOf(it)) : null, f ? h('span', {}, f.name) : null, ctTag(it)),
+    h('div', {class:'kt'}, marcaVisivel() ? mksDe(it) : null, f ? h('span', {}, f.name) : null, ctTag(it)),
     h('div', {class:'tt'}, warn ? h('span', {class:'warn', style:'display:inline-flex;vertical-align:-2px;margin-right:4px'}, ic('alerta', 15)) : null, it.title || 'Sem título'),
     h('div', {class:'mt'}, r ? h('span', {class: late(it) ? 'warn' : '', style:'display:inline-flex;gap:4px;align-items:center'}, ic('flag', 14), fmt(r.e)) : h('span', {}, 'sem data'),
       extDays(it) ? h('span', {class:'xtag', title:'Prazo original: ' + fmt(r.base)}, '+' + extDays(it) + 'd') : null,
@@ -1171,7 +1191,7 @@ function openItem(id, focusTitle) {
   const mid = () => isAgenda(cur()) ? undefined : marcaOf(cur()).id;
   temaGaveta(); drawer.style.setProperty('--c', colorOf(it0));
   const head = h('div', {class:'dh'});
-  const tp = () => { const it = cur(), f = frente(it.frente), pr = projeto(it.projeto), sp = range(it) && sprintAt(range(it).s, mid()); return [!isAgenda(it) && multiMarca() ? mk(marcaOf(it)) : null, h('i'), isAgenda(it) ? 'Agenda do time' : (f ? f.name : 'Sem frente'), pr ? ' · ' + pr.name : '', sp ? ' · ' + sp.name : ''].filter(Boolean); };
+  const tp = () => { const it = cur(), f = frente(it.frente), pr = projeto(it.projeto), sp = range(it) && sprintAt(range(it).s, mid()); return [...(!isAgenda(it) && multiMarca() ? mksDe(it) : []), h('i'), isAgenda(it) ? 'Agenda do time' : (f ? f.name : 'Sem frente'), pr ? ' · ' + pr.name : '', sp ? ' · ' + sp.name : ''].filter(Boolean); };
   const tpl = h('div', {class:'tp'}, tp());
   const refreshHead = () => { temaGaveta(); drawer.style.setProperty('--c', colorOf(cur())); tpl.textContent = ''; tpl.append(...tp().map(x => typeof x === 'string' ? document.createTextNode(x) : x)); };
   const title = h('input', {class:'ttl', value: it0.title, placeholder:'Nome da tarefa', 'aria-label':'Nome da tarefa', oninput: ev => set({title: ev.target.value})});
@@ -1187,12 +1207,25 @@ function openItem(id, focusTitle) {
   const P = (label, ctl, fid) => props.append(h(fid ? 'label' : 'span', {class:'lb', for: fid}, label), ctl);
   const props2 = h('div', {class:'props'});
   const P2 = (label, ctl, fid) => props2.append(h(fid ? 'label' : 'span', {class:'lb', for: fid}, label), ctl);
-  P('Status', sel(STATUS.map(s => [s.id, s.name]), it0.status, v => set({status: v}), {id:'p-st'}), 'p-st');
+  /* data de conclusão: entra sozinha (hoje) quando a tarefa vira Concluída e dá para corrigir */
+  const dzIn = h('input', {class:'sel', type:'date', id:'p-dz', value: it0.doneAt || '', onchange: ev => set({doneAt: ev.target.value})});
+  const dzLb = h('label', {class:'lb', for:'p-dz'}, 'Concluída em');
+  const updDz = () => { const d = cur().status === 'done'; dzIn.value = cur().doneAt || ''; dzLb.style.display = dzIn.style.display = d ? '' : 'none'; };
+  P('Status', sel(STATUS.map(s => [s.id, s.name]), it0.status, v => { set({status: v}); updDz(); }, {id:'p-st'}), 'p-st');
+  props.append(dzLb, dzIn); updDz();
   /* marca: muda a cor da etiqueta, a conta da sprint e, no caso da TIO, o visual da gaveta */
   if (multiMarca() && !isAgenda(it0)) {
     const mks = h('div', {class:'chips', role:'group', 'aria-label':'Marca'});
-    const drawMk = () => { mks.textContent = ''; const at = marcaOf(cur()).id; marcas().forEach(m => mks.append(h('button', {class:'chip', type:'button', 'aria-pressed': String(at === m.id), title: m.full || m.name, onclick: () => { set({marca: m.id}); drawMk(); refreshHead(); drawSp(); }}, h('i', {style:'width:9px;height:9px;border-radius:2px;background:' + m.color}), m.name))); };
-    drawMk(); P('Marca', mks);
+    /* mais de uma marca: clique liga e desliga; a primeira escolhida é a principal (cor, visual e nome da sprint) */
+    const drawMk = () => {
+      mks.textContent = ''; const at = marcasOf(cur()).map(m => m.id);
+      marcas().forEach(m => { const on = at.includes(m.id); mks.append(h('button', {class:'chip', type:'button', 'aria-pressed': String(on), title: (m.full || m.name) + (on && at[0] === m.id && at.length > 1 ? ' · marca principal' : ''), onclick: () => {
+        let l = on ? at.filter(x => x !== m.id) : at.concat(m.id);
+        if (!l.length) return;
+        set({marca: l[0], marcas: l.length > 1 ? l : []}); drawMk(); refreshHead(); drawSp();
+      }}, h('i', {style:'width:9px;height:9px;border-radius:2px;background:' + m.color}), m.name, on && at[0] === m.id && at.length > 1 ? h('small', {class:'hint', style:'margin-left:2px'}, '· principal') : null)); });
+    };
+    drawMk(); P('Marcas', h('div', {}, mks, h('p', {class:'hint', style:'margin:4px 0 0'}, 'Clique para incluir ou tirar uma marca. A primeira define a cor e o nome da sprint.')));
   }
   /* tipo de conteúdo: cada grupo traz os seus campos (canal, publicação, palavra-chave, verba…) */
   if (!isAgenda(it0)) {
@@ -1413,7 +1446,7 @@ function openCfg(foco) {
     h('div', {style:'display:flex;align-items:center;gap:10px'}, h('h2', {}, 'Configurar'), h('button', {class:'btn sm ib', type:'button', style:'margin-left:auto', onclick: closeCfg, 'aria-label':'Fechar'}, ic('x', 16))),
     sec('Nome do calendário', h('div', {class:'cfgrow'}, txt(cfg, 'name', 'Nome'))),
     h('div', {id:'cfg-marcas'}, sec('Marcas', listEditor(cfg.marcas, m => [h('input', {type:'color', value: m.color, 'aria-label':'Cor da marca', oninput: ev => { m.color = ev.target.value; saveCfg(); }}), h('input', {class:'f', value: m.name || '', placeholder:'Sigla (ex.: TIO)', 'aria-label':'Sigla', style:'flex:0 1 140px', oninput: ev => { m.name = ev.target.value; saveCfg(); }}), txt(m, 'full', 'Nome completo'),
-        sel([['hdl','Visual HDL'],['tio','Visual TIO'],['cor','Cor da marca']], ['tio','cor'].includes(m.tema) ? m.tema : 'hdl', v => { m.tema = v; saveCfg(); }, {'aria-label':'Visual quando esta marca é escolhida'})],
+        sel([['hdl','Visual HDL'],['tio','Visual TIO'],['unica','Guia Única (vermelho e preto)'],['cor','Cor da marca']], ['tio','cor','unica'].includes(m.tema) ? m.tema : 'hdl', v => { m.tema = v; saveCfg(); }, {'aria-label':'Visual quando esta marca é escolhida'})],
       () => ({id: uid(), name:'', full:'', color:'#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0'), tema:'cor'}), '+ Marca'),
       h('p', {class:'hint'}, 'As sprints são as mesmas para todas as marcas: ao escolher uma marca, o nome da sprint troca a sigla (HDL-26-S24 vira TIO-26-S24). Tarefas sem marca contam como a primeira da lista. O visual define a cara do calendário quando a marca está escolhida: guia HDL, guia TIO ou a cor da própria marca.'))),
     sec('Tipos de conteúdo', listEditor(cfg.conteudos, c => [txt(c, 'name', 'Nome do tipo'), sel(cfg.grupos.map(g => [g.id, g.name || 'Grupo sem nome']), c.grupo, v => { c.grupo = v; saveCfg(); }, {'aria-label':'Grupo do conteúdo'})], () => ({id: uid(), name:'', grupo:(cfg.grupos[0] || {}).id || ''}), '+ Tipo de conteúdo'),
