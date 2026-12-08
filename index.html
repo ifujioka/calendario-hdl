@@ -303,6 +303,24 @@ aside.open{transform:translate(-50%,-50%);opacity:1;visibility:visible;transitio
 .ttl{font-size:24px;font-weight:800;border:0;background:none;padding:2px 0;width:100%;line-height:1.2;border-bottom:2px solid transparent}
 .ttl:focus{outline:0;border-bottom-color:var(--ac)}
 .db{padding:16px 22px 28px;overflow:auto;display:flex;flex-direction:column;gap:20px}
+/* lista estilo Loop */
+.lp{max-width:1180px;margin:0 auto;padding:22px 26px 40px;display:flex;flex-direction:column;gap:18px}
+.lph{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}.lph h2{margin:0;font:800 22px/1.2 var(--fh)}.lph .hint{margin:4px 0 0}.lph>div:first-child{flex:1 1 320px}
+.lpdone{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mu)}
+.lps{display:flex;flex-direction:column;gap:4px}
+.lpsh{display:flex;align-items:center;gap:8px;border:0;background:none;padding:6px 4px;font:inherit;color:var(--ink);text-align:left;border-radius:8px;cursor:pointer}.lpsh:hover{background:var(--hov)}.lpsh i{width:10px;height:10px;border-radius:3px;background:var(--c)}.lpsh b{font:800 16px var(--fh)}.lpsh .chev{display:inline-grid;color:var(--mu)}
+.lpt{border:1px solid var(--ln);border-radius:10px;background:var(--sf);overflow:hidden}
+.lpr{display:grid;grid-template-columns:36px minmax(220px,1fr) 110px 70px 150px 130px minmax(110px,180px);align-items:center;gap:10px;padding:6px 12px;border-top:1px solid var(--ln2);min-height:44px}.lpr:first-child{border-top:0}
+.lpr:not(.lphd):not(.lpnew):hover{background:var(--hov)}
+.lphd{min-height:34px;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.04em;background:var(--soft)}
+.lpck{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}
+.lpn{border:0;background:none;padding:4px 0;font:600 15px/1.35 var(--fb);color:var(--ink);text-align:left;cursor:pointer}.lpn:hover{text-decoration:underline;text-decoration-color:var(--mu)}
+.lpr.done .lpn{color:var(--mu);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mu) 70%,transparent)}
+.lpst{font-size:13px;padding:4px 8px;border-left:4px solid var(--sc)}
+.lpm{display:flex;gap:4px;flex-wrap:wrap}.lpc{font-size:13px;margin:0}
+.lpnew{grid-template-columns:36px 1fr}.lpadd{border:0;background:none;font:inherit;color:var(--ink);padding:6px 0;outline-offset:4px}.lpadd::placeholder{color:var(--mu)}
+@media (max-width:760px){.lp{padding:14px 12px 30px}.lpr{grid-template-columns:30px 1fr auto;row-gap:4px}.lpr>:nth-child(n+4){grid-column:2/-1}.lphd{display:none}}
+.df{display:flex;align-items:center;gap:12px;padding:10px 22px;border-top:1px solid var(--ln);background:var(--sf)}.df .hint{display:inline-flex;align-items:center;gap:4px;margin:0}.df .hint .ic{color:var(--ok)}
 .props{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 14px;align-items:center}
 .props>label,.props>.lb{font-size:13px;color:var(--mu);font-weight:700}
 .props .f,.props .sel{width:100%}
@@ -505,13 +523,13 @@ function onColor(hex) { const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) 
 function ago(t) { if (!t) return ''; const s = (Date.now() - t) / 1000; if (s < 60) return 'agora'; if (s < 3600) return Math.floor(s / 60) + ' min atrás'; if (s < 86400) return Math.floor(s / 3600) + ' h atrás'; const d = new Date(t); return d.getDate() + ' ' + MES[d.getMonth()] + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 
 /* ---------- listas fixas ---------- */
-const STATUS = [{id:'todo',name:'A fazer',c:'#9E9E9E'},{id:'doing',name:'Em andamento',c:'#FFB300'},{id:'review',name:'Em revisão',c:'#B04CE1'},{id:'blocked',name:'Bloqueado',c:'#D64545'},{id:'done',name:'Concluído',c:'#2F9E6B'}];
+const STATUS = [{id:'todo',name:'A fazer',c:'#9E9E9E'},{id:'doing',name:'Em andamento',c:'#FFB300'},{id:'review',name:'Em revisão',c:'#B04CE1'},{id:'sched',name:'Agendado',c:'#2F6FD6'},{id:'blocked',name:'Bloqueado',c:'#D64545'},{id:'done',name:'Concluído',c:'#2F9E6B'}];
 const PRIO = [{id:'urg',name:'Urgente',c:'#D64545'},{id:'alta',name:'Alta',c:'#F08A24'},{id:'normal',name:'Normal',c:'#9A9088'},{id:'baixa',name:'Baixa',c:'#C9C0B7'}];
 const AGENDA = ['Ausência','Evento'];
 const ST = id => STATUS.find(s => s.id === id) || STATUS[0];
 const PR = id => PRIO.find(p => p.id === id) || PRIO[2];
 const TONES = {info:['Informação','#2F6FDB'], alerta:['Atenção','#E0A21B'], decisao:['Decisão','#2F9E6B'], risco:['Risco','#D64545']};
-const FTYPES = [['texto','Texto'],['numero','Número'],['data','Data'],['selecao','Seleção'],['pessoa','Pessoa'],['link','Link'],['simnao','Sim/não']];
+const FTYPES = [['texto','Texto'],['numero','Número'],['data','Data'],['selecao','Seleção'],['multi','Várias opções'],['pessoa','Pessoa'],['link','Link'],['simnao','Sim/não']];
 
 const TEMPLATES = {
   spec: {name:'Especificação de feature', blocks: () => [
@@ -563,7 +581,7 @@ const MARCAS_PADRAO = [
   {id:'tio', name:'TIO', full:'Trabalho Intermitente Online', color:'#1F4999', tema:'tio'},
   {id:'unica', name:'Única', full:'Tecnologia Única', color:'#D4302B', tema:'unica'}];
 const GRUPOS = [
-  {id:'social', name:'Social e vídeo', icon:'social', fields:[{id:'canal', name:'Canal', type:'selecao', options:['Instagram','TikTok','LinkedIn','YouTube','Facebook']}, {id:'pub', name:'Publicação', type:'data'}, {id:'link', name:'Link do post', type:'link'}]},
+  {id:'social', name:'Social e vídeo', icon:'social', fields:[{id:'canal', name:'Canais', type:'multi', options:['Instagram','LinkedIn','TikTok','YouTube','Facebook','X','Threads','Pinterest']}, {id:'pub', name:'Publicação', type:'data'}, {id:'link', name:'Link do post', type:'link'}]},
   {id:'blog', name:'Blog e SEO', icon:'blog', fields:[{id:'kw', name:'Palavra-chave', type:'texto'}, {id:'redator', name:'Redação', type:'pessoa'}, {id:'pauta', name:'Pauta ou briefing', type:'link'}, {id:'url', name:'Endereço (URL)', type:'link'}, {id:'pub', name:'Publicação', type:'data'}]},
   {id:'criacao', name:'Criação de conteúdo', icon:'criacao', fields:[{id:'formato', name:'Formato', type:'selecao', options:['Estático','Carrossel','Vídeo','Motion','Ilustração','Copy']}, {id:'brief', name:'Briefing', type:'link'}, {id:'arq', name:'Arquivo final', type:'link'}, {id:'aprov', name:'Aprovação até', type:'data'}]},
   {id:'crm', name:'E-mail e CRM', icon:'crm', fields:[{id:'canal', name:'Canal', type:'selecao', options:['E-mail','WhatsApp','Push','SMS']}, {id:'publico', name:'Público', type:'texto'}, {id:'envio', name:'Envio', type:'data'}]},
@@ -641,12 +659,12 @@ const LS = 'calendario-equipe-v1';
 let cfg = null, items = {};
 /* abre em semanas: com sprints de 14 dias, a escala de dias mostrava só um mês e deixava as faixas vazias */
 const state = {view:'linha', zoom:'mes', anchor: TODAY, group:'frente', frente:'all', marca:'all', pessoa:'all', status:'all', q:'', hide:false, open:null, collapsed:{}, mode:'loading', scrollToday:true};
-try { const ui = JSON.parse(store.get(LS + '-ui') || 'null'); if (ui) Object.assign(state, {view: ['linha','calendario','quadro'].includes(ui.view) ? ui.view : 'linha', zoom: ui.zoom === 'semana' ? 'semana' : 'mes', group: ['projeto','marca'].includes(ui.group) ? ui.group : 'frente', marca: typeof ui.marca === 'string' ? ui.marca : 'all'}); } catch (e) {}
+try { const ui = JSON.parse(store.get(LS + '-ui') || 'null'); if (ui) Object.assign(state, {view: ['linha','calendario','quadro','lista'].includes(ui.view) ? ui.view : 'linha', lgroup: typeof ui.lgroup === 'string' ? ui.lgroup : 'frente', zoom: ui.zoom === 'semana' ? 'semana' : 'mes', group: ['projeto','marca'].includes(ui.group) ? ui.group : 'frente', marca: typeof ui.marca === 'string' ? ui.marca : 'all'}); } catch (e) {}
 try { const j = JSON.parse(store.get(LS) || 'null'); if (j && j.cfg) { cfg = j.cfg; items = j.items || {}; } } catch (e) {}
 let eu = store.get(LS + '-eu') || ''; // pessoa do time que está usando este navegador
 let db = null, user = null, me = null;
 const timers = {};
-function saveUI() { try { store.set(LS + '-ui', JSON.stringify({view: state.view, zoom: state.zoom, group: state.group, hide: state.hide, marca: state.marca})); } catch (e) {} }
+function saveUI() { try { store.set(LS + '-ui', JSON.stringify({view: state.view, zoom: state.zoom, group: state.group, hide: state.hide, marca: state.marca, lgroup: state.lgroup})); } catch (e) {} }
 let lsT = null;
 function flushLocal() { clearTimeout(lsT); lsT = null; if (!lembrar()) return; try { store.set(LS, JSON.stringify({cfg, items})); } catch (e) {} }
 function persistLocal() { clearTimeout(lsT); lsT = setTimeout(flushLocal, 300); }
@@ -864,7 +882,7 @@ function renderHead() {
   st('blocked', nb, nb === 1 ? 'bloqueada' : 'bloqueadas', 'warn');
   st('ext', all.filter(it => extDays(it) && it.status !== 'done').length, 'com prazo estendido', 'xt');
 }
-const VIEWS = [['linha','Linha do tempo'],['calendario','Calendário'],['quadro','Quadro']];
+const VIEWS = [['linha','Linha do tempo'],['calendario','Calendário'],['quadro','Quadro'],['lista','Lista']];
 function renderTools() {
   const tabs = $('#tabs'); tabs.textContent = '';
   VIEWS.forEach(([id, l]) => tabs.append(h('button', {type:'button', 'aria-pressed': String(state.view === id), onclick: () => setView(id)}, l)));
@@ -898,6 +916,8 @@ function renderNow() {
   if (!(cfg.seeds || []).includes('v2')) migraV2();
   /* uma vez: a marca Única entra na lista de quem já tinha marcas salvas */
   if (!(cfg.seeds || []).includes('v3')) { cfg.seeds = cfg.seeds || []; if (cfg.marcas && cfg.marcas.length && !cfg.marcas.some(m => m.id === 'unica' || (m.name || '').toLowerCase() === 'única')) cfg.marcas.push(clone(MARCAS_PADRAO[2])); cfg.seeds.push('v3'); saveCfg(); }
+  /* uma vez: frente para o que não se encaixa nas outras (pedidos avulsos, reuniões, apoio a outras áreas) */
+  if (!(cfg.seeds || []).includes('v4')) { cfg.seeds = cfg.seeds || []; if (!cfg.frentes.some(f => f.id === 'f-outras' || /^outras/i.test(f.name || ''))) cfg.frentes.push({id:'f-outras', name:'Outras demandas', color:'#6B6B6B'}); cfg.seeds.push('v4'); saveCfg(); }
   calcMarcaVisivel(); renderHead(); renderAvisos(); renderTools(); renderEu();
   const sl = board.scrollLeft, stp = board.scrollTop, sameView = board.dataset.v === state.view + state.zoom;
   board.textContent = ''; board.dataset.v = state.view + state.zoom;
@@ -1131,26 +1151,52 @@ function card(it) {
 }
 
 /* ---------- lista ---------- */
+/* lista no estilo Loop: uma página com seções; marca para concluir, muda status ali mesmo e cria tarefa escrevendo na última linha */
+const LGRUPOS = [['frente','Frentes'],['projeto','Projetos'],['marca','Marcas'],['status','Status'],['pessoa','Pessoas']];
 function viewLista(board) {
-  const t = h('table', {}, h('thead', {}, h('tr', {}, ['Tarefa','Status','Responsáveis','Início','Fim','Sprint','Prioridade','Progresso'].map((x, i) => h('th', {class: i > 2 && i !== 6 ? 'num' : ''}, x)))));
-  const tb = h('tbody');
-  groups(visible()).forEach(g => {
-    tb.append(h('tr', {class:'gr', style:'--c:' + g.color}, h('td', {colSpan: 8}, g.name + ' · ' + g.items.length)));
-    g.items.forEach(it => {
-      const r = range(it), st = ST(it.status), p = progress(it), sp = r && sprintAt(r.s), warn = depWarn(it);
-      tb.append(h('tr', {class:'it', tabindex:'0', onclick: () => openItem(it.id), onkeydown: ev => { if (ev.key === 'Enter') openItem(it.id); }},
-        h('td', {style:'font-weight:700'}, warn ? h('span', {class:'warn', title: warn, style:'display:inline-flex;vertical-align:-2px;margin-right:4px'}, ic('alerta', 15)) : null, it.title || 'Sem título', it.tipo ? h('span', {class:'tag', style:'margin-left:8px'}, it.tipo) : null),
-        h('td', {}, h('span', {class:'pill', style:'--sc:' + st.c}, h('i'), st.name)),
-        h('td', {}, h('span', {class:'avs'}, (it.owners || []).map(avatar))),
-        h('td', {class:'num'}, r ? fmt(r.s) : '—'), h('td', {class:'num' + (late(it) ? ' warn' : '')}, r ? fmt(r.e) : '—', extDays(it) ? h('span', {class:'xtag', style:'margin-left:6px', title:'Prazo original: ' + fmt(r.base)}, '+' + extDays(it) + 'd') : null),
-        h('td', {class:'num'}, sp ? sp.name : '—'),
-        h('td', {}, h('span', {class:'pill', style:'--sc:' + PR(it.prioridade).c}, h('i'), PR(it.prioridade).name)),
-        h('td', {class:'num'}, p != null ? p + '%' : '—')));
-    });
+  const by = LGRUPOS.some(x => x[0] === state.lgroup) ? state.lgroup : 'frente';
+  const prev = state.group; state.group = by === 'status' ? '_status' : by; const gs = groups(visible()); state.group = prev;
+  state.lfechado = state.lfechado || {};
+  const wrap = h('div', {class:'lp'});
+  wrap.append(h('div', {class:'lph'},
+    h('div', {}, h('h2', {}, 'Lista de tarefas'), h('p', {class:'hint'}, 'Marque a caixa para concluir. Clique no nome para abrir os detalhes. Para criar, escreva na última linha da seção e aperte Enter.')),
+    h('span', {class:'seg2', role:'group', 'aria-label':'Organizar por'}, LGRUPOS.map(([k, l]) => h('button', {type:'button', 'aria-pressed': String(by === k), onclick: () => { state.lgroup = k; saveUI(); render(); }}, l))),
+    h('label', {class:'lpdone'}, h('input', {type:'checkbox', checked: state.lsemFeitas ? false : true, onchange: ev => { state.lsemFeitas = !ev.target.checked; render(); }}), 'Mostrar concluídas')));
+  const ord = (a, b) => ((a.status === 'done') - (b.status === 'done')) || (((range(a) || {e: 1e9}).e) - ((range(b) || {e: 1e9}).e)) || (a.title || '').localeCompare(b.title || '');
+  gs.forEach(g => {
+    const its = g.items.filter(it => !(state.lsemFeitas && it.status === 'done')).sort(ord);
+    const feitas = g.items.filter(it => it.status === 'done').length, fechado = !!state.lfechado[by + g.key];
+    const sec = h('section', {class:'lps', style:'--c:' + g.color});
+    sec.append(h('button', {class:'lpsh', type:'button', 'aria-expanded': String(!fechado), onclick: () => { state.lfechado[by + g.key] = !fechado; render(); }},
+      h('span', {class:'chev'}, ic(fechado ? 'dir' : 'baixo', 14)), h('i'), h('b', {}, g.name), h('span', {class:'hint'}, feitas + ' de ' + g.items.length + ' concluídas')));
+    if (!fechado) {
+      const tb = h('div', {class:'lpt', role:'table', 'aria-label': g.name});
+      tb.append(h('div', {class:'lpr lphd', role:'row'}, ['', 'Tarefa', 'Responsáveis', 'Prazo', 'Status', 'Marca', 'Conteúdo'].map(x => h('span', {role:'columnheader'}, x))));
+      its.forEach(it => {
+        const r = range(it), done = it.status === 'done', ct = conteudoOf(it), canais = it.cf && Array.isArray(it.cf.canal) ? it.cf.canal : (it.cf && it.cf.canal ? [it.cf.canal] : []);
+        tb.append(h('div', {class:'lpr' + (done ? ' done' : ''), role:'row', 'data-it': it.id},
+          h('span', {}, h('input', {type:'checkbox', class:'lpck', checked: done, 'aria-label': (done ? 'Reabrir ' : 'Concluir ') + (it.title || 'tarefa'), onchange: ev => change(it.id, {status: ev.target.checked ? 'done' : 'todo'})})),
+          h('button', {class:'lpn', type:'button', onclick: () => openItem(it.id)}, it.title || 'Sem título', done && it.doneAt ? h('small', {class:'hint'}, ' · concluída ' + fmt(dn(it.doneAt))) : null),
+          h('span', {class:'avs'}, (it.owners || []).slice(0, 4).map(avatar)),
+          h('span', {class:'num' + (late(it) ? ' warn' : '')}, r ? fmt(r.e) : '—'),
+          sel(STATUS.map(s => [s.id, s.name]), it.status, v => change(it.id, {status: v}), {'aria-label':'Status de ' + (it.title || 'tarefa'), class:'sel lpst', style:'--sc:' + ST(it.status).c}),
+          h('span', {class:'lpm'}, isAgenda(it) ? null : mksDe(it)),
+          h('span', {class:'hint lpc'}, [ct ? ct.name : '', canais.join(', ')].filter(Boolean).join(' · ') || '—')));
+      });
+      const add = h('input', {class:'lpadd', placeholder:'+ Nova tarefa em ' + g.name, 'aria-label':'Nova tarefa em ' + g.name, onkeydown: ev => {
+        if (ev.key !== 'Enter' || !ev.target.value.trim()) return;
+        const def = clone(g.def || {}); def.patch = Object.assign({}, def.patch, {title: ev.target.value.trim()});
+        if (by === 'status' && def.status) def.patch.status = def.status;
+        state.lfoco = by + g.key; newItem(def, false); toast('Tarefa criada em ' + g.name);
+      }});
+      tb.append(h('div', {class:'lpr lpnew'}, h('span', {}), add));
+      sec.append(tb);
+      if (state.lfoco === by + g.key) requestAnimationFrame(() => { add.focus(); state.lfoco = null; });
+    }
+    wrap.append(sec);
   });
-  board.append(h('div', {}, t)); t.append(tb);
+  board.append(wrap);
 }
-
 /* ---------- carga do time ---------- */
 function viewCarga(board) {
   const w0 = state.anchor - dow(state.anchor), weeks = Array.from({length: 12}, (_, i) => w0 + i * 7), cap = +cfg.cap || 3;
@@ -1182,7 +1228,12 @@ function openItem(id, focusTitle) {
   if (!state.open && !modal.classList.contains('open')) volta = document.activeElement;
   state.open = id; try { if (location.hash !== '#i-' + id) location.hash = 'i-' + id; } catch (e) {}
   const cur = () => items[id] || it0;
-  const set = (patch, quiet) => change(id, patch, quiet);
+  let mudancas = 0; const nova = !String(it0.title || '').trim();
+  const set = (patch, quiet) => { change(id, patch, quiet); mudancas++; marcaSalvo(); };
+  /* rodapé: mostra que tudo já foi salvo e dá um jeito claro de terminar */
+  const salvoTx = h('span', {class:'hint', role:'status'}, 'Tudo o que você muda aqui é salvo na hora.');
+  const marcaSalvo = () => { salvoTx.textContent = ''; salvoTx.append(ic('ok', 14), ' ' + mudancas + (mudancas === 1 ? ' alteração salva' : ' alterações salvas') + ' · ' + new Date().toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'})); };
+  const concluir = () => { const t = (items[id] || {}).title || 'Sem título'; closeDrawer(); if (items[id]) toast(mudancas ? (nova ? 'Tarefa criada: “' : 'Alterações salvas em “') + t + '”' : 'Nada foi alterado em “' + t + '”'); };
   let blocks = clone(it0.blocks || []);
   const saveBlocks = quiet => set({blocks: clone(blocks)}, quiet);
   drawer.textContent = '';
@@ -1382,7 +1433,7 @@ function openItem(id, focusTitle) {
   };
   drawCm(); body.append(cm);
   body.append(h('p', {class:'hint by', style:'margin:0'}, it0.createdBy && pessoa(it0.createdBy) ? avatar(it0.createdBy) : null, 'Criada ' + (nomeDe(it0.createdBy) ? 'por ' + nomeDe(it0.createdBy) + ' ' : '') + ago(it0.createdAt) + ' · atualizada ' + (nomeDe(it0.updatedBy) && it0.updatedBy !== it0.createdBy ? 'por ' + nomeDe(it0.updatedBy) + ' ' : '') + ago(it0.updatedAt) + '. O endereço da página leva direto a esta tarefa.'));
-  drawer.append(head, body);
+  drawer.append(head, body, h('div', {class:'df'}, salvoTx, h('span', {style:'margin-left:auto;display:flex;gap:8px'}, h('button', {class:'btn pri', type:'button', onclick: concluir}, nova ? 'Criar tarefa' : 'Concluir'))));
   drawer.classList.add('open'); back.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); drawer.setAttribute('role', 'dialog'); drawer.setAttribute('aria-modal', 'true');
   (focusTitle ? title : drawer.querySelector('.btn.sm')).focus();
 }
@@ -1395,6 +1446,8 @@ function newBlock(t) {
   return b;
 }
 function fieldInput(c, v, on, fid) {
+  /* várias opções: cada clique liga ou desliga (ex.: LinkedIn e Instagram no mesmo post) */
+  if (c.type === 'multi') { const at = Array.isArray(v) ? v.slice() : (v ? [v] : []), box = h('div', {class:'chips', role:'group', id: fid}); (c.options || []).concat(at.filter(x => !(c.options || []).includes(x))).forEach(o => box.append(h('button', {class:'chip', type:'button', 'aria-pressed': String(at.includes(o)), onclick: ev => { const i = at.indexOf(o); if (i >= 0) at.splice(i, 1); else at.push(o); ev.currentTarget.setAttribute('aria-pressed', String(i < 0)); on(at.slice()); }}, o))); return box; }
   if (c.type === 'selecao') return sel([['', '—']].concat((c.options || []).map(o => [o, o])), v || '', on, {id: fid});
   if (c.type === 'pessoa') return sel([['', '—']].concat(cfg.pessoas.map(p => [p.id, p.name])), v || '', on, {id: fid});
   if (c.type === 'simnao') return h('input', {type:'checkbox', id: fid, checked: !!v, style:'width:20px;height:20px;justify-self:start', onchange: ev => on(ev.target.checked)});
@@ -1436,7 +1489,7 @@ function openCfg(foco) {
         sel(ICON_OPTS, g.icon || 'blog', v => { g.icon = v; saveCfg(); drawGr(); }, {'aria-label':'Ícone do grupo', style:'flex:0 0 130px'}),
         sel([['', 'Sem responsável fixo']].concat(cfg.pessoas.map(p => [p.id, 'Responsável: ' + p.name])), (cfg.grupoDono || {})[g.id] || '', v => { cfg.grupoDono = Object.assign({}, cfg.grupoDono, {[g.id]: v}); saveCfg(); }, {'aria-label':'Responsável fixo dos conteúdos deste grupo', style:'flex:0 1 200px'}),
         h('button', {class:'ghost', type:'button', style:'display:inline-grid;place-items:center', 'aria-label':'Remover grupo', onclick: () => { const n = cfg.conteudos.filter(c => c.grupo === g.id).length; if (n && !confirm('Remover o grupo “' + g.name + '”? Os ' + n + ' tipos de conteúdo dele deixam de aparecer na escolha de conteúdo.')) return; cfg.grupos.splice(gi, 1); saveCfg(); drawGr(); }}, ic('x', 16))),
-      listEditor(g.fields = g.fields || [], fd => [txt(fd, 'name', 'Nome do campo'), sel(FTYPES, fd.type, v => { fd.type = v; saveCfg(); drawGr(); }, {'aria-label':'Tipo do campo', style:'flex:0 0 130px'}), fd.type === 'selecao' ? h('input', {class:'f', value: (fd.options || []).join(', '), placeholder:'Opções separadas por vírgula', 'aria-label':'Opções', onchange: ev => { fd.options = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }}) : null], () => ({id: uid(), name:'', type:'texto'}), '+ Campo'))));
+      listEditor(g.fields = g.fields || [], fd => [txt(fd, 'name', 'Nome do campo'), sel(FTYPES, fd.type, v => { fd.type = v; saveCfg(); drawGr(); }, {'aria-label':'Tipo do campo', style:'flex:0 0 130px'}), ['selecao','multi'].includes(fd.type) ? h('input', {class:'f', value: (fd.options || []).join(', '), placeholder:'Opções separadas por vírgula', 'aria-label':'Opções', onchange: ev => { fd.options = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }}) : null], () => ({id: uid(), name:'', type:'texto'}), '+ Campo'))));
     grBox.append(h('button', {class:'btn sm', type:'button', onclick: () => { cfg.grupos.push({id: uid(), name:'', icon:'blog', fields:[]}); saveCfg(); drawGr(); const ins = grBox.querySelectorAll('.gbox > .cfgrow input.f'); if (ins.length) ins[ins.length - 1].focus(); }}, '+ Grupo de conteúdo'));
   };
   drawGr();
@@ -1459,7 +1512,7 @@ function openCfg(foco) {
     sec('Projetos', listEditor(cfg.projetos, p => [txt(p, 'name', 'Nome do projeto'), sel([['', 'Sem frente']].concat(cfg.frentes.map(f => [f.id, f.name])), p.frente, v => { p.frente = v; saveCfg(); }, {'aria-label':'Frente do projeto'})], () => ({id: uid(), name:'', frente: (cfg.frentes[0] || {}).id || ''}), '+ Projeto')),
     sec('Pessoas', listEditor(cfg.pessoas, p => [avatar(p.id) || h('span'), txt(p, 'name', 'Nome')], () => ({id: uid(), name:''}), '+ Pessoa')),
     sec('Tipos de tarefa', h('div', {class:'cfgrow'}, h('input', {class:'f', value: cfg.tipos.join(', '), 'aria-label':'Tipos', onchange: ev => { cfg.tipos = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }})), h('p', {class:'hint'}, '“Marco” vira um losango na linha do tempo. “Ausência” e “Evento” vão para a Agenda do time e “Ausência” entra no cálculo de carga.')),
-    h('div', {id:'cfg-campos'}, sec('Campos personalizados', listEditor(cfg.campos, c => [txt(c, 'name', 'Nome do campo'), sel(FTYPES, c.type, v => { c.type = v; saveCfg(); openCfg(); }, {'aria-label':'Tipo do campo'}), c.type === 'selecao' ? h('input', {class:'f', value: (c.options || []).join(', '), placeholder:'Opções separadas por vírgula', 'aria-label':'Opções', onchange: ev => { c.options = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }}) : null], () => ({id: uid(), name:'', type:'texto'}), '+ Campo'), h('p', {class:'hint'}, 'Valem para todas as tarefas e ficam em “Mais detalhes”. Para campos de um tipo de conteúdo só, use os grupos acima.'))),
+    h('div', {id:'cfg-campos'}, sec('Campos personalizados', listEditor(cfg.campos, c => [txt(c, 'name', 'Nome do campo'), sel(FTYPES, c.type, v => { c.type = v; saveCfg(); openCfg(); }, {'aria-label':'Tipo do campo'}), ['selecao','multi'].includes(c.type) ? h('input', {class:'f', value: (c.options || []).join(', '), placeholder:'Opções separadas por vírgula', 'aria-label':'Opções', onchange: ev => { c.options = ev.target.value.split(',').map(s => s.trim()).filter(Boolean); saveCfg(); }}) : null], () => ({id: uid(), name:'', type:'texto'}), '+ Campo'), h('p', {class:'hint'}, 'Valem para todas as tarefas e ficam em “Mais detalhes”. Para campos de um tipo de conteúdo só, use os grupos acima.'))),
     sec('Sprints', h('div', {class:'cfgrow'},
       h('label', {class:'hint'}, 'Prefixo ', txt(cfg.sprint, 'prefix', 'Ex.: HDL-{AA}-S')),
       h('label', {class:'hint'}, 'Início da 1ª ', h('input', {class:'f', type:'date', value: cfg.sprint.start, onchange: ev => { cfg.sprint.start = ev.target.value; saveCfg(); }})),
